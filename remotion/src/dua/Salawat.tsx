@@ -76,7 +76,8 @@ export const Salawat: React.FC<SalawatProps> = (p) => {
     <AbsoluteFill style={{ background: "#0B0907" }}>
       {BLOCKS.map((_, i) => {
         const st = starts[i];
-        const en = i + 1 < BLOCKS.length ? starts[i + 1] + 1 : total;
+        if (st >= total) return null; // shorter counts (e.g. 33) use fewer scenes
+        const en = Math.min(i + 1 < BLOCKS.length ? starts[i + 1] + 1 : total, total);
         return (
           <Sequence key={i} from={Math.round(st * fps)} durationInFrames={Math.round((en - st) * fps)} layout="none">
             <SceneBlock i={i} dur={en - st} />

@@ -32,6 +32,7 @@ CFG = json.loads((ROOT / "content" / "config.json").read_text("utf-8"))
 API = "https://graph.facebook.com/v23.0"
 
 GRACE_MIN = 90       # a slot missed by more than this (computer off/asleep) is skipped
+MAX_SEC = 45         # 30/11: Instagram's API uploader refused every reel over ~45-50 s (45 s ok, 52 s refused)
 MAKE_AHEAD_MIN = 120  # start making a reel this long before a slot when the folder is empty
 
 
@@ -196,10 +197,19 @@ def caption_for(video: pathlib.Path) -> str:
     return f"ذكر صغير يغيّر يومك 🌿\n\nاحفظ المنشور وشاركه مع من تحب.\n\n{tags}"
 
 
+def duration(video: pathlib.Path) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
+                       capture_output=True, text=True)
+    return float(r.stdout.strip() or 0)
+
+
 def post_file(video: pathlib.Path, state, slot=None):
     cap = caption_for(video)
     log(f"posting {video.name} (slot {slot or 'now'})")
     try:
+        sec = duration(video)
+        if sec > MAX_SEC:
+            raise RuntimeError(f"too long: {sec:.1f}s. Instagram's API refuses reels over ~{MAX_SEC}s; cut it shorter")
         mid, link = post_reel(video, cap)
     except Exception as e:
         msg = str(e)
@@ -343,6 +353,9 @@ def tick():
     if LOCK_P.exists() and time.time() - LOCK_P.stat().st_mtime < 3 * 3600:
         return  # another tick is still uploading or rendering
     LOCK_P.write_text(str(os.getpid()))
+    if os.name == "nt":  # keep the PC awake while this tick uploads (it may have been woken by a wake timer)
+        import ctypes
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)  # ES_CONTINUOUS | ES_SYSTEM_REQUIRED
     try:
         now = datetime.datetime.now()
         state = load_state()
@@ -355,7 +368,7 @@ def tick():
         slot = due_slot(now, state)
         q = queue()
         if slot:
-            if not q:
+            if not q and CFG.get("auto_make"):
                 made = make_reel(state)
                 q = [made] if made else []
             if q:
@@ -368,7 +381,7 @@ def tick():
             return
         # folder empty and a slot is coming: make one now so it is ready on time
         nxt = next_slot(now, state)
-        if not q and nxt - now <= datetime.timedelta(minutes=MAKE_AHEAD_MIN):
+        if not q and CFG.get("auto_make") and nxt - now <= datetime.timedelta(minutes=MAKE_AHEAD_MIN):
             make_reel(state)
     except Exception:
         log("ERROR " + traceback.format_exc().strip().splitlines()[-1])
@@ -381,7 +394,7 @@ def status():
     now = datetime.datetime.now()
     state = load_state()
     q = queue()
-    print(f"queue ({len(q)}): " + (", ".join(p.name for p in q) or "empty -> will make one itself"))
+    print(f"queue ({len(q)}): " + (", ".join(p.name for p in q) or ("empty -> will make one itself" if CFG.get("auto_make") else "empty -> nothing will post (auto_make is off)")))
     print(f"times: {', '.join(CFG['post_times'])}   next slot: {next_slot(now, state):%Y-%m-%d %H:%M}")
     for when, v in timed():
         print(f"fixed: {v.name} at {when:%Y-%m-%d %H:%M}")
