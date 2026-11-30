@@ -131,10 +131,17 @@ def cover_url(video: pathlib.Path):
         return None
 
 
+def audio_name(video: pathlib.Path):
+    """Our name on the reel's sound (shown under the username; reused audio links back to us)."""
+    c = json.loads((ROOT / "content" / "covers.json").read_text("utf-8")).get(video.stem)
+    return f"{' '.join(c['title'])} · {CFG.get('audio_brand', CFG['handle'])}" if c else None
+
+
 def post_reel(video: pathlib.Path, caption: str):
     token, uid = env()
     thumb = cover_ms(video)
     cover = cover_url(video)
+    sound = audio_name(video)
     log(f"  cover: {cover.rsplit('/', 1)[-1] + ' (designed)' if cover else f'frame at {thumb / 1000:g}s'}")
     video = remux(video)
     size = video.stat().st_size
@@ -142,6 +149,8 @@ def post_reel(video: pathlib.Path, caption: str):
     for attempt in range(1, 6):  # Instagram's uploader sometimes refuses at random: fresh container, retry
         params = {"media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": "true"}
         params.update({"cover_url": cover} if cover else {"thumb_offset": str(thumb)})
+        if sound:
+            params["audio_name"] = sound
         c = call("POST", f"{uid}/media", token, params)
         cid, uri = c["id"], c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v23.0/{c['id']}"
         log(f"  container {cid}, uploading {size / 1e6:.1f} MB (try {attempt})")

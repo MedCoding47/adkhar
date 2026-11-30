@@ -62,6 +62,64 @@ a big title of max ~4 words (`remotion/src/dua/Cover.tsx`, Still "Cover").
 The API cannot change the cover of a reel that is already posted: set those by hand in the
 Instagram app (reel > ... > Edit > Edit cover > Add from camera roll).
 
+## Reel checklist (competitor study + motion-direction notes, 30/11)
+
+Local copies of the 3 animation skills from the advice reel are in `references/skills/`
+(not in git: their authors reserve the rights; re-download from the Drive folder if needed).
+What we take from them, plus what the big accounts do:
+
+1. **Hook at frame 0:** the promise in max 8 words on screen from the first frame (same words
+   as the cover). No slow intro.
+2. **Safe area:** important text between y 230 and 1480 and x 90-930. Instagram covers the top
+   ~220 px, the bottom ~420 px (name, caption, audio) and the right ~140 px (buttons). Dua and
+   Salawat now lift the scene (`LIFT`) and keep text there. The first 4 posted reels had the
+   dua text under the caption.
+3. **Text:** max 6-8 words at a time; give ~0.3 s per word + 0.5 s to read.
+4. **Length:** 20-45 s (their top reels: 32-45 s).
+5. **Show, don't label:** the scene itself changes with the meaning (light enters for hope,
+   dark specks dissolve for forgiveness), not only a floating icon.
+6. **Camera variety:** mix wide / close / pan / pull-out on reveals, timed to key words, not the
+   same slow push in every scene.
+7. **Body language:** the man shows the emotion (head down and shoulders low for regret, hands
+   raised and looking up for hope); always the same man.
+8. **Sound:** soft whoosh on scene changes, a gentle hit on the key word, music ducked under the
+   voice (we normalise to -15 LUFS).
+9. **English line:** a small English translation under the Arabic (both big accounts do this).
+10. **Cover:** strongest frame + max 4 words, same layout every time (`tools/make_covers.py`).
+11. **Caption:** hook line, 3-5 short lines, one specific ask ("أرسلها لمن…"), a keyword line,
+    3-5 hashtags.
+12. **Before the final render:** look at a contact sheet of the whole reel.
+
+## Growth playbook: what gets reels shown (researched 30/11/2026)
+
+What Instagram ranks reels on (Mosseri, via Buffer / SocialPilot / Metricool):
+- **Watch time / completion** first, then **sends per reach** (DM shares; they count most for
+  reaching non-followers), then **likes per reach**. Reels Insights shows a **skip rate**: the
+  share of viewers who swipe away in the first 3 s.
+- **Originality** (since April 2026): accounts that mostly post content they did not create or
+  meaningfully transform are not recommended to non-followers. Our scenes and verified text
+  are ours, but the borrowed voices are the same audio as other reels: the weak point.
+
+What the pipeline does about it:
+1. Every reel opens with its cover title (same words as the cover), fully visible at frame 0:
+   `tools/render_reel.py <stem>` takes the title from `content/covers.json`.
+2. Designed cover on every post (`cover_url`), our name on the sound (`audio_name`:
+   "<cover title> · نور في الدنيا", from `audio_brand` in config). Both tested on drafts.
+3. Text kept out of Instagram's overlays (see Reel checklist); first frame never black.
+4. Caption ends with one specific send ask ("أرسله لشخص تحبه… فالدالُّ على الخير كفاعله").
+5. Posting every day at fixed times (07:30 / 13:30 / 18:30).
+
+What would help most next (needs the user):
+- **An original voice:** the user (or a reciter who agrees) records the dua/dhikr; or invite the
+  voice owner as a **collaborator** (API `collaborators`, up to 3): the reel then shows on both
+  accounts once they accept.
+- **Shorter reels:** 30-45 s. v05 is 83 s and v06 is 130 s; consider 33-salawat / qunoot-only cuts.
+- **By hand every day (~15 min):** reply to every comment in the first hour, leave real comments
+  on big niche accounts (7snaat_time, abyat.motion), share each reel to the Story, pin the best 3.
+- **Read Insights after 24 h:** skip rate + average watch time per reel; make more of what holds.
+- Trial reels exist in the API (`trial_params`), but they only go to non-followers and stay off
+  the grid until graduated by hand in the app: not useful at 3 followers.
+
 ## Set up on a new PC
 
 Needs: Node 24, Python 3.14 (+ `pip install openai-whisper`), ffmpeg on PATH, yt-dlp.
@@ -98,7 +156,8 @@ Not in git (the repo is public): the token, other people's videos/voices (`refer
    tasbih scale foam scroll gift burst gates kaaba bed lamp), `tr` (iris wipe rise fade),
    `hl` (words shown in gold). `"tail": 3.2` adds the end card.
 4. `python -I -X utf8 tools/voice_reel.py content/voice_reels/vNN_<name>.json`
-5. `cd remotion; npx remotion render Dua ../Exports/stories/vNN_<name>.mp4 --props=public/voice/vNN_<name>/props.json --codec=h264 --crf=16 --audio-bitrate=256k`
+5. Add the reel to `content/covers.json` first (its title is also the reel's opening), then
+   `python -I -X utf8 tools/render_reel.py vNN_<name>` -> `Exports/stories/vNN_<name>.mp4`
 6. Write the caption `Exports/stories/vNN_<name>.txt` (full verified text + source + 5 hashtags).
 6b. Make the cover (see Covers above) and push it.
 7. Copy `.mp4` + `.txt` into `ready to go/` on the home PC. A `<stem>.at` file with

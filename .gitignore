@@ -30,3 +30,6 @@ assets/voices/
 
 # local editor / claude settings
 .claude/settings.local.json
+
+# third-party skill texts (all rights reserved by their authors): local reference only
+references/skills/
