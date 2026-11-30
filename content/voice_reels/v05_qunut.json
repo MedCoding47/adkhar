@@ -1,0 +1,26 @@
+{
+ "id": "v05_qunut",
+ "title": "دعاء القنوت… كلماتٌ علّمها النبي ﷺ",
+ "video": "references/instagram/ref13_voice_Df74hsrxWLn.mp4",
+ "transcript": "references/instagram/analysis/transcripts/ref13_voice_Df74hsrxWLn.json",
+ "cuts": [[0, 24.7], [36.5, 72.2], [77.2, 83.2]],
+ "tail": 3.2,
+ "source": "رواه أبو داود والترمذي والنسائي",
+ "music": "bed_1.wav",
+ "lines": [
+  {"t": [0.0, 2.75], "text": "اللهمَّ اهدِنا فيمن هديت", "scene": "road", "pose": "walk", "prop": "lamp", "hl": ["اهدِنا"]},
+  {"t": [2.75, 5.2], "text": "وعافِنا فيمن عافيت", "scene": "garden", "pose": "stand", "prop": "heart", "tr": "iris", "hl": ["وعافِنا"]},
+  {"t": [5.2, 7.9], "text": "وتولَّنا فيمن تولَّيت", "scene": "mosque_out", "pose": "dua", "prop": "star", "tr": "wipe", "hl": ["وتولَّنا"]},
+  {"t": [7.9, 11.0], "text": "وباركْ لنا فيما أعطيت", "scene": "table", "pose": "sit", "prop": "gift", "tr": "rise", "hl": ["وباركْ"]},
+  {"t": [11.0, 15.6], "text": "وقِنا شرَّ ما قضيت", "scene": "storm", "pose": "dua", "prop": "shield", "tr": "iris", "hl": ["وقِنا"]},
+  {"t": [15.6, 21.4], "text": "إنه لا يذلُّ مَن واليت ولا يعزُّ مَن عاديت", "scene": "dawn", "pose": "lookup", "prop": "crown", "tr": "wipe", "hl": ["يذلُّ", "يعزُّ"]},
+  {"t": [21.4, 24.7], "text": "تباركتَ ربَّنا وتعاليت", "scene": "night_sky", "pose": "lookup", "prop": "burst", "tr": "rise", "hl": ["تباركتَ"]},
+  {"t": [36.5, 43.4], "text": "اللهمَّ اقسِمْ لنا من خشيتِك ما يحولُ بيننا وبين معاصيك", "scene": "rain", "pose": "dua", "prop": "scale", "tr": "iris", "hl": ["خشيتِك"]},
+  {"t": [43.4, 47.4], "text": "ومن طاعتِك ما تُبلِّغُنا به جنَّتَك", "scene": "mosque_in", "pose": "sit", "prop": "gates", "tr": "wipe", "hl": ["جنَّتَك"]},
+  {"t": [47.4, 54.1], "text": "ومن اليقينِ ما تُهوِّنُ به علينا مصيباتِ الدنيا", "scene": "sea", "pose": "stand", "prop": "globe", "tr": "rise", "hl": ["اليقينِ"]},
+  {"t": [54.1, 62.4], "text": "ومتِّعنا بأسماعِنا وأبصارِنا وقوَّتِنا ما أحييتَنا", "scene": "tree", "pose": "stand", "prop": "lamp", "tr": "iris", "hl": ["ومتِّعنا"]},
+  {"t": [62.4, 68.3], "text": "واجعلْه الوارثَ منا واجعلْ ثأرَنا على مَن ظلمَنا", "scene": "street", "pose": "walk", "prop": "scroll", "tr": "wipe", "hl": ["ظلمَنا"]},
+  {"t": [68.3, 72.2], "text": "ولا تجعلْ مصيبتَنا في دينِنا", "scene": "mosque_in_wide", "pose": "dua", "prop": "shield", "tr": "rise", "hl": ["دينِنا"]},
+  {"t": [77.2, 83.2], "text": "ولا تجعلِ الدنيا أكبرَ همِّنا ولا مبلغَ علمِنا", "scene": "light", "pose": "lookup", "prop": "burst", "tr": "iris", "hl": ["الدنيا"]}
+ ]
+}

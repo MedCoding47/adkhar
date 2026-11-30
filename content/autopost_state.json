@@ -1,0 +1,65 @@
+{
+ "slots_done": {
+  "2026-11-29": [
+   "13:30",
+   "21:00"
+  ],
+  "2026-11-30": [
+   "07:30"
+  ]
+ },
+ "posts": [
+  {
+   "file": "v01_taj.mp4",
+   "media_id": "17960601561323928",
+   "link": "https://www.instagram.com/reel/DgVCu5_hQJX/",
+   "slot": "13:30",
+   "at": "2026-11-29T14:31",
+   "story": "v01_taj",
+   "stats": {
+    "views": 170,
+    "reach": 147,
+    "saved": 3,
+    "shares": 1
+   }
+  },
+  {
+   "file": "v02_dua.mp4",
+   "media_id": "18031175315925353",
+   "link": "https://www.instagram.com/reel/DgVzOoIhVdc/",
+   "slot": null,
+   "at": "2026-11-29T21:35",
+   "story": "v02_dua",
+   "stats": {
+    "views": 28,
+    "reach": 20,
+    "saved": 0,
+    "shares": 1
+   }
+  },
+  {
+   "file": "v04_naum.mp4",
+   "media_id": "17913265230568472",
+   "link": "https://www.instagram.com/reel/DgV9J2-hbMa/",
+   "slot": "fixed 23:00",
+   "at": "2026-11-29T23:01",
+   "story": "v04_naum",
+   "stats": {
+    "views": 8,
+    "reach": 2,
+    "saved": 0,
+    "shares": 0
+   }
+  },
+  {
+   "file": "v03_hifz.mp4",
+   "media_id": "18667636420036400",
+   "link": "https://www.instagram.com/reel/DgW8sLrhh8r/",
+   "slot": "07:30",
+   "at": "2026-11-30T08:16",
+   "story": "v03_hifz"
+  }
+ ],
+ "made_stories": [],
+ "insights_day": "2026-11-30"
+}

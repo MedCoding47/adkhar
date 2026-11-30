@@ -1,0 +1,32 @@
+# secrets: the Instagram token lives only in .env on each PC, never in git
+.env
+.env.*
+
+# dependencies (reinstall: npm install / pip)
+node_modules/
+tools/.venv-voice/
+__pycache__/
+*.pyc
+vendor/
+
+# rendered videos (re-render from the specs) and machine-local queue/logs
+*.mp4
+*.webm
+*.mov
+Exports/logs/
+ready to go/
+remotion/out/
+hyperframes-test/renders/
+
+# other people's media (repo is public): re-download with tools/fetch_refs.py
+references/**/*.mp4
+references/instagram/analysis/sheets/
+raw footage/
+remotion/public/**/*.wav
+!remotion/public/salawat/**/audio.wav
+content/stories/_tts_cache/
+content/stories/*.log
+assets/voices/
+
+# local editor / claude settings
+.claude/settings.local.json

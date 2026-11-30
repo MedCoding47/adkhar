@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "historyId": "3e794a4b-470b-459f-8824-dae5f9e619c3",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "C:\\Users\\hp\\.cache\\hyperframes\\history\\3e794a4b-470b-459f-8824-dae5f9e619c3\\blobs\\72\\729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "CLAUDE.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "C:\\Users\\hp\\.cache\\hyperframes\\history\\3e794a4b-470b-459f-8824-dae5f9e619c3\\blobs\\72\\729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "C:\\Users\\hp\\.cache\\hyperframes\\history\\3e794a4b-470b-459f-8824-dae5f9e619c3\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "bb26a8f483c4b8ed34f95e1a3fd8bd97e06440351dcb1c24c71d2abdbb1a1d15",
+      "content": "C:\\Users\\hp\\.cache\\hyperframes\\history\\3e794a4b-470b-459f-8824-dae5f9e619c3\\blobs\\bb\\bb26a8f483c4b8ed34f95e1a3fd8bd97e06440351dcb1c24c71d2abdbb1a1d15"
+    },
+    "meta.json": {
+      "hash": "68f81301828a20492a687f22b7924d087a65cde9ca91292af1d3b97dbe906c5b",
+      "content": "C:\\Users\\hp\\.cache\\hyperframes\\history\\3e794a4b-470b-459f-8824-dae5f9e619c3\\blobs\\68\\68f81301828a20492a687f22b7924d087a65cde9ca91292af1d3b97dbe906c5b"
+    },
+    "package.json": {
+      "hash": "d18fbc4ae0c630d4cf91b3ede5dbb69478c09b08e9988195d062d72cd718ed71",
+      "content": "C:\\Users\\hp\\.cache\\hyperframes\\history\\3e794a4b-470b-459f-8824-dae5f9e619c3\\blobs\\d1\\d18fbc4ae0c630d4cf91b3ede5dbb69478c09b08e9988195d062d72cd718ed71"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "a2445b7d-0c28-4b84-8266-9e3e1ceda767",
+      "completedAt": 1795820386422,
+      "output": "C:\\Users\\hp\\Desktop\\AI_VEDEO_EDITOR\\hyperframes-test\\renders\\test.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

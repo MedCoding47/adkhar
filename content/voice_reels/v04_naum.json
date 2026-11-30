@@ -1,0 +1,22 @@
+{
+ "id": "v04_naum",
+ "title": "ذكرٌ قبل النوم… يغفر ذنوبك",
+ "video": "references/instagram/ref12_voice_Dfkp8oWqYUm.mp4",
+ "transcript": "references/instagram/analysis/transcripts/ref12_voice_Dfkp8oWqYUm.json",
+ "cut": [0, 23.6],
+ "tail": 3.2,
+ "source": "رواه النسائي وابن حبان · صححه الألباني",
+ "music": "bed_2.wav",
+ "captions": [
+  {"t": [0.0, 1.44], "text": "قال عليه الصلاة والسلام", "scene": "night_sky", "pose": "stand", "prop": "lamp", "propAt": 0.3}
+ ],
+ "lines": [
+  {"t": [1.44, 3.4], "text": "مَن قالَ حينَ يأوي إلى فِراشِه", "scene": "room", "pose": "sit", "prop": "bed", "tr": "iris", "hl": ["فِراشِه"]},
+  {"t": [3.4, 5.82], "text": "لا إلهَ إلا اللهُ وحدَه لا شريكَ له", "scene": "night_sky", "pose": "dua", "prop": "star", "tr": "wipe", "hl": ["وحدَه"]},
+  {"t": [5.82, 9.82], "text": "له المُلكُ وله الحمدُ وهو على كلِّ شيءٍ قدير", "scene": "dawn", "pose": "lookup", "prop": "crown", "tr": "rise", "hl": ["المُلكُ", "قدير"]},
+  {"t": [9.82, 12.9], "text": "ولا حولَ ولا قوَّةَ إلا بالله", "scene": "storm", "pose": "stand", "prop": "shield", "tr": "iris", "hl": ["بالله"]},
+  {"t": [12.9, 18.15], "text": "سبحانَ اللهِ والحمدُ للهِ ولا إلهَ إلا اللهُ", "scene": "mosque_in", "pose": "sit", "prop": "tasbih", "tr": "wipe", "hl": ["سبحانَ"]},
+  {"t": [18.15, 19.45], "text": "واللهُ أكبرُ", "scene": "light", "pose": "lookup", "prop": "burst", "tr": "rise", "hl": ["أكبرُ"]},
+  {"t": [19.45, 23.6], "text": "غُفِرَت له ذنوبُه وإن كانت مثلَ زَبَدِ البحرِ", "scene": "sea", "pose": "dua", "prop": "foam", "tr": "iris", "hl": ["غُفِرَت", "زَبَدِ", "البحرِ"]}
+ ]
+}

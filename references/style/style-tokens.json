@@ -1,0 +1,60 @@
+{
+  "$comment": "AI Video Editor house style v1, inspired by 6 reference reels (see STYLE_GUIDE.md). Original palette and motion, nothing copied.",
+  "canvas": { "width": 1080, "height": 1920, "fps": 30, "safe": { "top": 220, "bottom": 380, "side": 72 } },
+  "themes": {
+    "ink": {
+      "bg": "#0E1412", "bgDeep": "#070B0A", "surface": "#18211E",
+      "text": "#F2EBDD", "textDim": "#F2EBDD59",
+      "accent": "#FF7A3D", "positive": "#3FB8AF", "alert": "#E5484D",
+      "glow": "#FFB37A"
+    },
+    "paper": {
+      "bg": "#F4EFE6", "bgDeep": "#E7DFD0", "surface": "#FFFFFF",
+      "text": "#1C1F1D", "textDim": "#1C1F1D4D",
+      "accent": "#E8642C", "positive": "#1F8A82", "alert": "#C9363B",
+      "glow": "#FFD2B0"
+    }
+  },
+  "colorRules": {
+    "neutralShareMin": 0.8,
+    "accentMaxPerFrame": 1,
+    "alertUse": "only for loss / negation words, max 3 times per video",
+    "darkTurnAt": 0.62
+  },
+  "type": {
+    "arabic": "Readex Pro",
+    "arabicAccent": "Reem Kufi",
+    "latin": "Inter",
+    "headline": { "size": 92, "weight": 700, "lineHeight": 1.15 },
+    "accentLine": { "size": 84, "weight": 600, "colorToken": "accent" },
+    "caption": { "size": 58, "weight": 600, "maxWords": 4, "maxLines": 2 },
+    "meta": { "size": 26, "weight": 500, "tracking": 0.12 }
+  },
+  "captions": {
+    "mode": "word-build",
+    "wordInMs": 160,
+    "wordFromOpacity": 0.35,
+    "wordFromY": 10,
+    "ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "chunkClear": "fade 120ms",
+    "keyword": { "style": "underline-sweep", "colorToken": "accent", "thickness": 8, "sweepMs": 260, "perChunk": 1 },
+    "position": { "headlineY": 0.14, "captionY": 0.72 }
+  },
+  "rhythm": {
+    "hardCutsPerMinuteMax": 2,
+    "visualBeatSec": [2, 4],
+    "chapterSec": [6, 10],
+    "hookSec": 2,
+    "ctaSec": [3, 5],
+    "targetLengthSec": [35, 60],
+    "progressIndicator": "chapter-ticks"
+  },
+  "motion": {
+    "frameChangeTargetPct": [0.1, 0.5],
+    "enterMs": 420, "exitMs": 260,
+    "ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "cameraPushPctPerChapter": 4,
+    "allowed": ["fade-rise", "scale-in 0.96→1", "count-up", "fill", "glow-pulse 2.4s", "particle-drift", "light-sweep"],
+    "forbidden": ["shake", "whip-pan", "zoom-punch", "glitch", "flash-white"]
+  }
+}
