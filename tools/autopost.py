@@ -81,6 +81,9 @@ def call(method, path, token, params=None, url=None, data=None, headers=None, ti
         if not err.get("message"):
             err["message"] = raw[:300].decode("utf-8", "replace")
         raise RuntimeError(f"HTTP {e.code} [{url.split('?')[0][-60:]}]: {err.get('message')} (code {err.get('code')}/{err.get('error_subcode')})") from None
+    except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+        # slow or broken internet (not the file's fault): the caller retries / keeps it queued
+        raise RuntimeError(f"NETWORK [{url.split('?')[0][-60:]}]: {getattr(e, 'reason', e)}") from None
 
 
 # ---------------------------------------------------------------- state
@@ -115,17 +118,31 @@ def cover_ms(video: pathlib.Path) -> int:
     return 2500
 
 
+def cover_url(video: pathlib.Path):
+    """Designed cover (covers/<stem>.jpg, made by tools/make_covers.py). Instagram fetches it
+    from a public URL, so it is used only once it is pushed to GitHub and the link answers."""
+    if not (ROOT / "covers" / f"{video.stem}.jpg").exists() or not CFG.get("cover_base"):
+        return None
+    url = CFG["cover_base"] + urllib.parse.quote(f"{video.stem}.jpg")
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=20) as r:
+            return url if r.status == 200 and r.headers.get("Content-Type", "").startswith("image/") else None
+    except Exception:
+        return None
+
+
 def post_reel(video: pathlib.Path, caption: str):
     token, uid = env()
     thumb = cover_ms(video)
+    cover = cover_url(video)
+    log(f"  cover: {cover.rsplit('/', 1)[-1] + ' (designed)' if cover else f'frame at {thumb / 1000:g}s'}")
     video = remux(video)
     size = video.stat().st_size
     data = video.read_bytes()
     for attempt in range(1, 6):  # Instagram's uploader sometimes refuses at random: fresh container, retry
-        c = call("POST", f"{uid}/media", token, {
-            "media_type": "REELS", "upload_type": "resumable",
-            "caption": caption, "share_to_feed": "true", "thumb_offset": str(thumb),
-        })
+        params = {"media_type": "REELS", "upload_type": "resumable", "caption": caption, "share_to_feed": "true"}
+        params.update({"cover_url": cover} if cover else {"thumb_offset": str(thumb)})
+        c = call("POST", f"{uid}/media", token, params)
         cid, uri = c["id"], c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v23.0/{c['id']}"
         log(f"  container {cid}, uploading {size / 1e6:.1f} MB (try {attempt})")
         try:
@@ -138,7 +155,7 @@ def post_reel(video: pathlib.Path, caption: str):
             err = f"upload refused: {up}"
         except RuntimeError as e:
             err = str(e)
-            if "rupload" not in err:
+            if "rupload" not in err and "NETWORK" not in err:
                 raise
         log(f"  upload refused, retrying: {err[-80:]}")
         time.sleep(20 * attempt)
@@ -179,6 +196,9 @@ def post_file(video: pathlib.Path, state, slot=None):
         # token/permission problems are not the file's fault: keep it in the queue
         if any(k in msg for k in ("OAuth", "access token", "permission", "code 190", "code 10/", "code 200")):
             raise
+        if "NETWORK" in msg:  # internet problem: keep it queued, the next tick tries again
+            log("  internet problem: kept in the queue, will retry")
+            return False
         FAILED.mkdir(parents=True, exist_ok=True)
         for p in (video, video.with_suffix(".txt"), video.with_suffix(".at"), video.with_suffix(".thumb")):
             if p.exists():

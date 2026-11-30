@@ -3,6 +3,7 @@ import { Composition, Still } from "remotion";
 import { Avatar, AvatarProps } from "./avatar/Avatar";
 import { Dua, DuaProps } from "./dua/Dua";
 import { Salawat, SalawatProps, salawatLen } from "./dua/Salawat";
+import { Cover, CoverProps } from "./dua/Cover";
 import duaSample from "../public/voice/v02_dua/props.json";
 import { HelloWorld } from "./HelloWorld";
 import { Reel, ReelData } from "./reel/Reel";
@@ -50,6 +51,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Salawat" component={Salawat} durationInFrames={900} fps={FPS} width={1080} height={1920}
       defaultProps={{ audio: "salawat/v06_salawat/audio.wav", count: 100, per: 1.2, intro: 4.5, hold: 3, outro: 4.5, handle: "@light.in.dunya" } as SalawatProps}
       calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil(salawatLen(props as SalawatProps) * FPS) })} />
+    <Still id="Cover" component={Cover} width={1080} height={1920}
+      defaultProps={{ scene: "night_sky", pose: "dua", pill: "ذكر قبل النوم", title: ["قلها قبل", "أن تنام"], hl: ["تنام"], sub: "غُفرت ذنوبه ولو كانت مثل زَبَد البحر", handle: "@light.in.dunya" } as CoverProps} />
     <Still id="Avatar" component={Avatar} width={1080} height={1080} defaultProps={{ variant: "path" } as AvatarProps} />
   </>
 );

@@ -1,9 +1,10 @@
 {
   "handle": "@light.in.dunya",
+  "cover_base": "https://raw.githubusercontent.com/MedCoding47/adkhar/main/covers/",
   "niche": "عادات إسلامية يومية صغيرة وأذكار تحسّن حياتك",
   "reels_per_day": 3,
   "rotation": ["virtue", "verse", "challenge", "dua", "complete"],
-  "post_times": ["07:30", "13:30", "21:00"],
+  "post_times": ["07:30", "13:30", "18:30"],
   "hashtags_base": ["#أذكار", "#ذكر_الله", "#عادات_يومية"],
   "hashtags_by_format": {
     "virtue": ["#فضل_الذكر", "#سنة_نبوية"],
