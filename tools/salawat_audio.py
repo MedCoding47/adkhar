@@ -1,7 +1,7 @@
 """Audio for the "Salawat" count-along reel: our music bed + a soft bell on every count.
 Timing must match the Salawat composition props (intro, per, count, hold, outro).
 
-Usage: python -I -X utf8 tools/salawat_audio.py [id] [bed]
+Usage: python -I -X utf8 tools/salawat_audio.py [id] [bed] [count per intro hold outro]
        -> remotion/public/salawat/<id>/audio.wav   (default id v06_salawat, bed bed_3.wav)
 """
 import pathlib, subprocess, sys
@@ -9,7 +9,7 @@ import pathlib, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 rid = sys.argv[1] if len(sys.argv) > 1 else "v06_salawat"
 bed = ROOT / "assets" / "music" / (sys.argv[2] if len(sys.argv) > 2 else "bed_3.wav")
-intro, per, count, hold, outro = 4.5, 1.2, 100, 3, 4.5
+count, per, intro, hold, outro = (int(sys.argv[3]), *map(float, sys.argv[4:8])) if len(sys.argv) > 7 else (100, 1.2, 4.5, 3, 4.5)
 dur = round(intro + (count - 1) * per + hold + outro, 3)
 out = ROOT / "remotion" / "public" / "salawat" / rid
 out.mkdir(parents=True, exist_ok=True)
@@ -21,4 +21,6 @@ fc = (f"[0:a]aloop=loop={count - 1}:size={int(per * 48000)},adelay={int(intro * 
       f"[m][k]amix=inputs=2:normalize=0,atrim=0:{dur},loudnorm=I=-16:TP=-1.5:LRA=9[a]")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", bell, "-i", str(bed), "-filter_complex", fc,
                 "-map", "[a]", "-ar", "48000", str(out / "audio.wav")], check=True)
+import json
+(out / "params.json").write_text(json.dumps({"count": count, "per": per, "intro": intro, "hold": hold, "outro": outro}), "utf-8")
 print(f"{rid}: {dur}s -> {out / 'audio.wav'}")

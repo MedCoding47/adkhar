@@ -62,7 +62,8 @@ export const Salawat: React.FC<SalawatProps> = (p) => {
   const step = interpolate(since, [0, 0.38], [0, 1], { ...cl, easing: EASE });
   const pos = k ? k - 1 + step : -0.6 + interpolate(t, [p.intro - 0.8, p.intro], [0, 0.6], cl); // bead under the light
   const pulse = 1 + 0.05 * Math.exp(-since * 6);
-  const hookEnd = p.hook ? 2 : 0;
+  const hookEnd = p.hook ? (p.count >= 100 ? 2 : 1.6) : 0;
+  const n = ar(p.count), n10 = ar(p.count * 10);
   const ui = interpolate(t, [hookEnd + 0.3, hookEnd + 1], [0, 1], cl) * interpolate(t, [endAt - 0.2, endAt + 0.3], [1, 0], cl);
   const done = t >= t100 + 0.3;
   const milestone = k === 33 || k === 66 || k === 100;
@@ -123,7 +124,7 @@ export const Salawat: React.FC<SalawatProps> = (p) => {
         <div style={{ height: 6, borderRadius: 3, background: "rgba(242,235,221,0.18)", overflow: "hidden", direction: "rtl" }}>
           <div style={{ width: `${(k / p.count) * 100}%`, height: "100%", background: GOLD, marginInlineStart: 0 }} />
         </div>
-        <div style={{ fontFamily: F.ar, fontWeight: 700, fontSize: 52, color: C.text, marginTop: 34, textShadow: "0 3px 18px rgba(0,0,0,0.7)" }}>عُدّ معنا: {ar(100)} صلاة على النبي ﷺ</div>
+        <div style={{ fontFamily: F.ar, fontWeight: 700, fontSize: 52, color: C.text, marginTop: 34, textShadow: "0 3px 18px rgba(0,0,0,0.7)" }}>عُدّ معنا: {n} صلاة على النبي ﷺ</div>
         <div style={{ fontFamily: F.ar, fontWeight: 600, fontSize: 29, color: GOLD, marginTop: 14, textShadow: "0 2px 12px rgba(0,0,0,0.8)" }}>«مَن صلّى عليَّ واحدةً صلّى اللهُ عليه بها عشرًا» · رواه مسلم</div>
       </div>
 
@@ -144,14 +145,14 @@ export const Salawat: React.FC<SalawatProps> = (p) => {
 
       {/* intro line */}
       <div style={{ position: "absolute", top: 450, width: "100%", textAlign: "center", direction: "rtl", fontFamily: F.ar, fontWeight: 700, fontSize: 46, color: C.text, textShadow: "0 3px 18px rgba(0,0,0,0.8)", opacity: interpolate(t, [hookEnd + 0.5, hookEnd + 1, p.intro - 0.4, p.intro], [0, 1, 1, 0], cl) }}>
-        دقيقتان فقط… وألف صلاةٍ من الله عليك 🤍
+        {p.count >= 100 ? "دقيقتان فقط… وألف صلاةٍ من الله عليك 🤍" : `أقل من دقيقة… و${n10} صلاة من الله عليك 🤍`}
       </div>
 
       {/* 100 reached */}
       {done && (
         <div style={{ position: "absolute", top: 260, width: "100%", textAlign: "center", direction: "rtl", opacity: interpolate(t, [t100 + 0.3, t100 + 0.9, endAt - 0.2, endAt + 0.2], [0, 1, 1, 0], cl) }}>
           <div style={{ fontFamily: F.ar, fontWeight: 700, fontSize: 54, color: CREAM, textShadow: "0 0 30px rgba(242,196,138,0.6), 0 3px 18px rgba(0,0,0,0.8)" }}>
-            {ar(100)} صلاة = {ar(1000)} صلاة من الله عليك
+            {n} صلاة = {n10} صلاة من الله عليك
           </div>
           <div style={{ fontFamily: F.ar, fontWeight: 600, fontSize: 34, color: GOLD, marginTop: 10, textShadow: "0 2px 14px rgba(0,0,0,0.9)" }}>بإذن الله ✨</div>
         </div>

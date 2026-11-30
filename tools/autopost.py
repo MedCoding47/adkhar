@@ -104,8 +104,10 @@ def remux(video: pathlib.Path) -> pathlib.Path:
     """Lossless repack (-c copy: same video/audio bits). Instagram's uploader refuses
     some Remotion files as-is ("ProcessingFailedError") but accepts them repacked."""
     out = pathlib.Path(tempfile.gettempdir()) / f"ig_{video.stem}.mp4"
+    # Instagram's Reels spec: "no edit lists, moov atom at the front". Remotion/ffmpeg files carry
+    # edit lists (elst); -use_editlist 0 drops them (still -c copy: same video/audio bits).
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-map", "0", "-c", "copy",
-                    "-movflags", "+faststart", str(out)], check=True)
+                    "-use_editlist", "0", "-movflags", "+faststart", str(out)], check=True)
     return out
 
 

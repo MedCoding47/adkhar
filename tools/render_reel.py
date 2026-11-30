@@ -21,8 +21,9 @@ if voice.exists():
     comp, props = "Dua", json.loads(voice.read_text("utf-8"))
 elif "salawat" in stem:
     comp = "Salawat"
-    props = {"audio": f"salawat/{stem}/audio.wav", "count": 100, "per": 1.2, "intro": 4.5, "hold": 3, "outro": 4.5,
-             "handle": CFG["handle"]}
+    prm = ROOT / "remotion" / "public" / "salawat" / stem / "params.json"
+    timing = json.loads(prm.read_text("utf-8")) if prm.exists() else {"count": 100, "per": 1.2, "intro": 4.5, "hold": 3, "outro": 4.5}
+    props = dict(timing, audio=f"salawat/{stem}/audio.wav", handle=CFG["handle"])
 else:
     sys.exit(f"no props for {stem}: run voice_reel.py first")
 
