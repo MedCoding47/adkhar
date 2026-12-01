@@ -64,10 +64,16 @@ export const Cover: React.FC<CoverProps> = (p) => {
 // Opening of every reel: the cover's title over the first scene, fully visible at frame 0
 // (Instagram's first frame and the hook are the same), then it lifts away at `end` seconds.
 export type Hook = { pill?: string; title: string[]; hl?: string[]; size?: number; top?: number; scale?: number };
-export const HookTitle: React.FC<{ t: number; end: number; hook?: Hook; top?: number }> = ({ t, end, hook, top = 300 }) => {
-  if (!hook || t > end + 0.6) return null;
-  const out = interpolate(t, [end, end + 0.4], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const breathe = 1 + 0.025 * Math.min(1, t / end);
+// `back` (loop reels): the title comes back at that time and is fully on screen in the last frame,
+// so the reel's end flows straight into its first frame and plays again (replays count as watch time).
+export const HookTitle: React.FC<{ t: number; end: number; hook?: Hook; top?: number; back?: number }> = ({ t, end, hook, top = 300, back }) => {
+  if (!hook) return null;
+  const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+  const gone = interpolate(t, [end, end + 0.4], [1, 0], cl);
+  const ret = back !== undefined ? interpolate(t, [back, back + 0.45], [0, 1], cl) : 0;
+  const out = Math.max(gone, ret);
+  if (out <= 0) return null;
+  const breathe = ret > 0 ? 1 : 1 + 0.025 * Math.min(1, t / end);
   return (
     <div style={{ position: "absolute", top: hook.top ?? top, left: 90, right: 150, direction: "rtl", textAlign: "center", opacity: out, transform: `translateY(${(1 - out) * -40}px) scale(${breathe})` }}>
       {hook.pill && (

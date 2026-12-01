@@ -66,10 +66,11 @@
    "kind": "cap",
    "text": "قلها الآن… واكتبها في التعليقات 👇",
    "en": "Say it now… and write it below",
-   "scene": "garden",
-   "pose": "sit",
+   "scene": "dawn",
+   "pose": "walk",
    "dur": 3.4,
    "tr": "fade"
   }
- ]
+ ],
+ "loop": true
 }

@@ -2,7 +2,7 @@
  "id": "v08_kanz",
  "title": "كنزٌ من كنوز الجنة",
  "audio": "voice/v08_kanz/audio.wav",
- "durationSec": 30.1,
+ "durationSec": 27.9,
  "source": "متفق عليه",
  "handle": "@light.in.dunya",
  "segments": [
@@ -282,8 +282,8 @@
    "start": 23.5,
    "end": 25.54,
    "text": "قلها الآن… واكتبها في التعليقات 👇",
-   "scene": "mosque_in",
-   "pose": "sit",
+   "scene": "night_sky",
+   "pose": "lookup",
    "words": [
     {
      "s": 23.5,
@@ -316,12 +316,12 @@
      "w": "👇"
     }
    ],
-   "sceneEnd": 26.9,
-   "prop": "tasbih",
+   "sceneEnd": 27.9,
    "tr": "fade",
    "en": "Say it now… and write it below"
   }
  ],
  "speechEnd": 26.9,
- "cta": true
+ "cta": false,
+ "loop": true
 }

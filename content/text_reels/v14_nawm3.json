@@ -1,0 +1,71 @@
+{
+ "id": "v14_nawm3",
+ "loop": true,
+ "title": "قبل أن تنام… ٣ سنن",
+ "source": "رواه البخاري",
+ "music": "bed_3.wav",
+ "lines": [
+  {
+   "kind": "cap",
+   "text": "قبل أن تنام الليلة… ٣ سنن",
+   "en": "Before you sleep tonight… 3 sunnahs",
+   "scene": "rain",
+   "pose": "sit",
+   "dur": 2.8
+  },
+  {
+   "kind": "cap",
+   "text": "١. اقرأ آية الكرسي",
+   "en": "1. Recite Ayat al-Kursi",
+   "scene": "room",
+   "pose": "sit",
+   "dur": 2.6,
+   "prop": "lamp",
+   "tr": "wipe"
+  },
+  {
+   "kind": "dua",
+   "text": "لن يزال عليك من الله حافظ، ولا يقربك شيطان حتى تصبح",
+   "en": "A guardian from Allah stays with you, and no devil comes near you until morning",
+   "scene": "room",
+   "pose": "sit",
+   "dur": 5.0,
+   "prop": "shield",
+   "tr": "iris",
+   "hl": [
+    "حافظ"
+   ]
+  },
+  {
+   "kind": "cap",
+   "text": "٢. اجمع كفيك وانفث فيهما، واقرأ الإخلاص والمعوذتين، وامسح بهما جسدك",
+   "en": "2. Cup your hands, blow into them, recite Al-Ikhlas, Al-Falaq and An-Nas, and wipe your body",
+   "scene": "room",
+   "pose": "dua",
+   "dur": 5.0,
+   "tr": "rise"
+  },
+  {
+   "kind": "dua",
+   "text": "٣. باسمك اللهم أموت وأحيا",
+   "en": "3. In Your name, O Allah, I die and I live",
+   "scene": "night_sky",
+   "pose": "dua",
+   "dur": 3.6,
+   "prop": "star",
+   "tr": "iris",
+   "hl": [
+    "باسمك"
+   ]
+  },
+  {
+   "kind": "cap",
+   "text": "احفظه… وأرسله لمن تحب 🌙",
+   "en": "Save it… and send it to someone you love",
+   "scene": "rain",
+   "pose": "sit",
+   "dur": 2.6,
+   "tr": "fade"
+  }
+ ]
+}

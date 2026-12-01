@@ -2,7 +2,7 @@
  "id": "v13_dua",
  "title": "دعاء يختار لك الخير",
  "audio": "voice/v13_dua/audio.wav",
- "durationSec": 27.1,
+ "durationSec": 24.9,
  "source": "رواه النسائي · صححه الألباني",
  "handle": "@light.in.dunya",
  "segments": [
@@ -230,8 +230,8 @@
    "start": 20.5,
    "end": 22.54,
    "text": "سلّم أمرك لمن يعلم الغيب 🤍",
-   "scene": "light",
-   "pose": "lookup",
+   "scene": "rain",
+   "pose": "sit",
    "words": [
     {
      "s": 20.5,
@@ -264,12 +264,12 @@
      "w": "🤍"
     }
    ],
-   "sceneEnd": 23.9,
-   "prop": "heart",
+   "sceneEnd": 24.9,
    "tr": "fade",
    "en": "Leave your matter to the One who knows the unseen"
   }
  ],
  "speechEnd": 23.9,
- "cta": true
+ "cta": false,
+ "loop": true
 }

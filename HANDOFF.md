@@ -118,17 +118,29 @@ English line) + our own music with a soft chime per line. No borrowed audio.
 5. `python -I -X utf8 tools/render_reel.py vNN_<name>`, check a contact sheet, write the caption
    (`Exports/stories/vNN_<name>.txt`), copy both into `ready to go/`. One reel per slot.
 
-Queue on 01/12 16:40 (oldest file first): v07_naar 01/12 18:30 · v01_taj (repost) 02/12 07:30 ·
-v08_kanz 02/12 13:30 · v04_naum (repost) 02/12 18:30 · v09_zabad 03/12 07:30 · v10_kalimatan 03/12 13:30 ·
-v05_qunut (repost, it got 2 views when posted 9 min before salawat33) 03/12 18:30 · v12_istighfar 04/12 07:30 ·
-v11_yunus 04/12 13:30 · v13_dua (text remake of v02_dua, which was 74 s and borrowed-voice) 04/12 18:30.
-v03_hifz was reposted 01/12 13:39 (https://www.instagram.com/reel/DgaGdBcMWzL/). The user deletes
-or archives the old versions of v01/v03/v04/v05 in the app (the API cannot delete or edit posted reels).
+Queue on 01/12 23:00 (oldest file first, one per slot): 02/12 v01_taj (repost) 07:30 · v08_kanz 13:30 ·
+v04_naum (repost) 18:30 · 03/12 v09_zabad · v10_kalimatan · v05_qunut (repost) · 04/12 v12_istighfar ·
+v11_yunus · v13_dua (text remake of v02_dua) · 05/12 v16_thalath · v15_salah3 · v14_nawm3.
+v03_hifz was reposted 01/12 13:39 (https://www.instagram.com/reel/DgaGdBcMWzL/). The user archives the
+old v01/v02/v03/v04/v05 in the app (the API cannot delete or edit posted reels).
 
 **The new format works (01/12 16:00):** the v03 repost (designed cover, cover title at frame 0, text in
 the safe area, send ask in the caption) got 1,451 views, 1,011 reach, 124 likes, 31 saves and 42 shares
 in 2.5 hours. The same reel's first version got 13 views. It still uses the borrowed voice, so the
 packaging mattered more than the audio. Keep the "N things that protect you" type of title.
+
+**Decisions on 01/12 at night (data + research):**
+- Text reels held people only ~5 s (٤ صفات 5.5 s, salawat33 5.2 s) against ~10 s for the v03 voice reel.
+  So text reels now **loop**: no end card, no fade to black, the last line uses the first line's scene,
+  and the opening title returns in the last 0.9 s (`"loop": true`, the default in text_reel.py; Dua.tsx
+  `loop`, HookTitle `back`). The 3.2 s end card was dead time where people swipe away. Replays count
+  as watch time.
+- Aim for 20-28 s, a scene change every 2.5-5 s, and **numbered list** reels ("٣ أذكار…", "٣ أعمال…").
+  That's the shape of the 1,949-view reel, with the header bar counting the items.
+- **No AI voice for now.** The user rejected TTS on 29/11; Mosseri's year-end memo says 2026 favors
+  real, human content over AI-generated; and Gemini TTS needs a key only the user can create. If the
+  user adds GEMINI_API_KEY to .env, test one sample for them first.
+- A render can fail with "remotion-audio-mixing .wav: No such file". Delete %TEMP%emotion-* and rerun.
 
 ## Why our views are low (data, 01/12/2026 13:50)
 

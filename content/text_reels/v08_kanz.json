@@ -76,11 +76,11 @@
    "kind": "cap",
    "text": "قلها الآن… واكتبها في التعليقات 👇",
    "en": "Say it now… and write it below",
-   "scene": "mosque_in",
-   "pose": "sit",
-   "prop": "tasbih",
+   "scene": "night_sky",
+   "pose": "lookup",
    "tr": "fade",
    "dur": 3.4
   }
- ]
+ ],
+ "loop": true
 }

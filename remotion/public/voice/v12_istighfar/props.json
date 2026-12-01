@@ -2,7 +2,7 @@
  "id": "v12_istighfar",
  "title": "سيد الاستغفار",
  "audio": "voice/v12_istighfar/audio.wav",
- "durationSec": 34.7,
+ "durationSec": 32.5,
  "source": "رواه البخاري",
  "handle": "@light.in.dunya",
  "segments": [
@@ -306,8 +306,8 @@
    "start": 26.5,
    "end": 29.5,
    "text": "من قالها موقنًا بها فمات من يومه… فهو من أهل الجنة",
-   "scene": "garden",
-   "pose": "sit",
+   "scene": "mosque_out",
+   "pose": "walk",
    "words": [
     {
      "s": 26.5,
@@ -365,8 +365,7 @@
      "w": "الجنة"
     }
    ],
-   "sceneEnd": 31.5,
-   "prop": "gates",
+   "sceneEnd": 32.5,
    "tr": "fade",
    "hl": [
     "الجنة"
@@ -375,5 +374,6 @@
   }
  ],
  "speechEnd": 31.5,
- "cta": true
+ "cta": false,
+ "loop": true
 }

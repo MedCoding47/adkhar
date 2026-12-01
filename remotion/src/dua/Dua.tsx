@@ -12,7 +12,7 @@ const amiri = loadAmiri("normal", { weights: ["400", "700"], subsets: ["arabic"]
 type W = { w: string; s: number; e: number };
 type Seg = { kind: "cap" | "dua"; start: number; end: number; sceneEnd: number; text: string; scene: string; pose: Pose; words: W[];
   prop?: string; propAt?: number; tr?: "fade" | "iris" | "wipe" | "rise"; hl?: string[]; en?: string };
-export type DuaProps = { id: string; title: string; audio: string; durationSec: number; source: string; handle: string; segments: Seg[]; speechEnd?: number; cta?: boolean; hook?: Hook; hookEnd?: number };
+export type DuaProps = { id: string; title: string; audio: string; durationSec: number; source: string; handle: string; segments: Seg[]; speechEnd?: number; cta?: boolean; hook?: Hook; hookEnd?: number; loop?: boolean };
 
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = { ...cl, easing: EASE };
@@ -124,7 +124,10 @@ export const Dua: React.FC<DuaProps> = (p) => {
   const t = frame / fps;
   const segs = p.segments;
   const last = segs[segs.length - 1];
-  const endOut = p.cta && p.speechEnd ? interpolate(t, [p.speechEnd, p.speechEnd + 0.4], [1, 0], cl) : 1;
+  // loop reels: no end card and no fade to black; the opening title comes back for the last frames
+  const back = p.loop ? p.durationSec - 0.9 : undefined;
+  const loopOut = back !== undefined ? interpolate(t, [back - 0.2, back + 0.2], [1, 0], cl) : 1;
+  const endOut = (p.cta && p.speechEnd ? interpolate(t, [p.speechEnd, p.speechEnd + 0.4], [1, 0], cl) : 1) * loopOut;
   const hookEnd = p.hook ? p.hookEnd ?? 1.8 : 0;
   const titleIn = interpolate(t, p.hook ? [hookEnd + 0.45, hookEnd + 0.95] : [0.2, 0.8], [0, 1], ease) * endOut;
   const endIn = interpolate(t, [last.start + 0.5, last.start + 1.2], [0, 1], ease);
@@ -154,11 +157,11 @@ export const Dua: React.FC<DuaProps> = (p) => {
         <div style={{ fontFamily: F.ar, fontWeight: 700, fontSize: 54, color: C.text, marginTop: 38, textShadow: "0 3px 18px rgba(0,0,0,0.7)" }}>{p.title}</div>
         <div style={{ fontFamily: F.ar, fontWeight: 600, fontSize: 30, color: "#F2C48A", marginTop: 12, textShadow: "0 2px 12px rgba(0,0,0,0.8)" }}>{p.source}</div>
       </div>
-      <HookTitle t={t} end={hookEnd} hook={p.hook} />
-      {segs.map((s, i) => (t >= s.start - 0.3 && t < s.sceneEnd + 0.2 ? <Line key={i} seg={s} t={t} /> : null))}
-      {p.cta && p.speechEnd && <EndCard t={t - p.speechEnd} handle={p.handle} />}
-      <div style={{ position: "absolute", top: 1770, width: "100%", textAlign: "center", opacity: p.cta ? 0 : endIn, fontFamily: F.ar, fontWeight: 500, fontSize: 30, color: "rgba(242,235,221,0.7)" }}>{p.handle}</div>
-      <AbsoluteFill style={{ background: "#000", opacity: interpolate(t, [0, p.durationSec - 0.8, p.durationSec], [0, 0, 1], cl) }} />
+      <HookTitle t={t} end={hookEnd} hook={p.hook} back={back} />
+      <div style={{ opacity: loopOut }}>{segs.map((s, i) => (t >= s.start - 0.3 && t < s.sceneEnd + 0.2 ? <Line key={i} seg={s} t={t} /> : null))}</div>
+      {p.cta && !p.loop && p.speechEnd && <EndCard t={t - p.speechEnd} handle={p.handle} />}
+      <div style={{ position: "absolute", top: 1770, width: "100%", textAlign: "center", opacity: p.cta ? 0 : endIn * loopOut, fontFamily: F.ar, fontWeight: 500, fontSize: 30, color: "rgba(242,235,221,0.7)" }}>{p.handle}</div>
+      {!p.loop && <AbsoluteFill style={{ background: "#000", opacity: interpolate(t, [0, p.durationSec - 0.8, p.durationSec], [0, 0, 1], cl) }} />}
       <Audio src={staticFile(p.audio)} />
     </AbsoluteFill>
   );

@@ -2,7 +2,7 @@
  "id": "v10_kalimatan",
  "title": "كلمتان ثقيلتان في الميزان",
  "audio": "voice/v10_kalimatan/audio.wav",
- "durationSec": 25.7,
+ "durationSec": 23.5,
  "source": "متفق عليه",
  "handle": "@light.in.dunya",
  "segments": [
@@ -208,8 +208,8 @@
    "start": 19.1,
    "end": 21.14,
    "text": "قلها الآن… واكتبها في التعليقات 👇",
-   "scene": "garden",
-   "pose": "sit",
+   "scene": "dawn",
+   "pose": "walk",
    "words": [
     {
      "s": 19.1,
@@ -242,11 +242,12 @@
      "w": "👇"
     }
    ],
-   "sceneEnd": 22.5,
+   "sceneEnd": 23.5,
    "tr": "fade",
    "en": "Say it now… and write it below"
   }
  ],
  "speechEnd": 22.5,
- "cta": true
+ "cta": false,
+ "loop": true
 }

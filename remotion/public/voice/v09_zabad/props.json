@@ -2,7 +2,7 @@
  "id": "v09_zabad",
  "title": "مئة مرة… تُمحى خطاياك",
  "audio": "voice/v09_zabad/audio.wav",
- "durationSec": 26.7,
+ "durationSec": 24.5,
  "source": "متفق عليه",
  "handle": "@light.in.dunya",
  "segments": [
@@ -224,8 +224,8 @@
    "start": 19.9,
    "end": 22.06,
    "text": "ابدأ الآن… واكتب: سبحان الله وبحمده 👇",
-   "scene": "light",
-   "pose": "lookup",
+   "scene": "dawn",
+   "pose": "walk",
    "words": [
     {
      "s": 19.9,
@@ -263,12 +263,12 @@
      "w": "👇"
     }
    ],
-   "sceneEnd": 23.5,
-   "prop": "burst",
+   "sceneEnd": 24.5,
    "tr": "fade",
    "en": "Start now… and write it below"
   }
  ],
  "speechEnd": 23.5,
- "cta": true
+ "cta": false,
+ "loop": true
 }

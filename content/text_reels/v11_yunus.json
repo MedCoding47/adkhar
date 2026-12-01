@@ -61,10 +61,11 @@
    "kind": "cap",
    "text": "ادعُ بها الآن في حاجتك 🤲",
    "en": "Call with it now, for what you need",
-   "scene": "mosque_in",
-   "pose": "kneel",
+   "scene": "sea",
+   "pose": "lookup",
    "dur": 3.2,
    "tr": "fade"
   }
- ]
+ ],
+ "loop": true
 }

@@ -212,5 +212,56 @@
   "size": 150,
   "hookTop": 235,
   "hookScale": 0.68
+ },
+ "v14_nawm3": {
+  "scene": "room",
+  "pose": "sit",
+  "zoom": 1.04,
+  "pill": "رواه البخاري",
+  "title": [
+   "قبل أن تنام",
+   "٣ سنن"
+  ],
+  "hl": [
+   "٣"
+  ],
+  "sub": "تحفظك حتى تصبح",
+  "size": 150,
+  "hookTop": 235,
+  "hookScale": 0.68
+ },
+ "v15_salah3": {
+  "scene": "mosque_in_wide",
+  "pose": "sit",
+  "zoom": 1.04,
+  "pill": "بعد كل صلاة",
+  "title": [
+   "٣ أذكار",
+   "لا تتركها"
+  ],
+  "hl": [
+   "٣"
+  ],
+  "sub": "بعد كل صلاة مكتوبة",
+  "size": 150,
+  "hookTop": 235,
+  "hookScale": 0.68
+ },
+ "v16_thalath": {
+  "scene": "garden",
+  "pose": "stand",
+  "zoom": 1.04,
+  "pill": "رواه مسلم",
+  "title": [
+   "٣ أعمال",
+   "لا ينقطع أجرها"
+  ],
+  "hl": [
+   "٣"
+  ],
+  "sub": "حتى بعد موتك",
+  "size": 150,
+  "hookTop": 235,
+  "hookScale": 0.68
  }
 }

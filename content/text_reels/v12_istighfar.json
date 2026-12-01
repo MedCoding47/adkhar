@@ -70,14 +70,14 @@
    "kind": "cap",
    "text": "من قالها موقنًا بها فمات من يومه… فهو من أهل الجنة",
    "en": "Whoever says it with certainty and dies that day is among the people of Paradise",
-   "scene": "garden",
-   "pose": "sit",
+   "scene": "mosque_out",
+   "pose": "walk",
    "dur": 5.0,
-   "prop": "gates",
    "tr": "fade",
    "hl": [
     "الجنة"
    ]
   }
- ]
+ ],
+ "loop": true
 }

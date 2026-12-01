@@ -63,11 +63,11 @@
    "kind": "cap",
    "text": "سلّم أمرك لمن يعلم الغيب 🤍",
    "en": "Leave your matter to the One who knows the unseen",
-   "scene": "light",
-   "pose": "lookup",
+   "scene": "rain",
+   "pose": "sit",
    "dur": 3.4,
-   "prop": "heart",
    "tr": "fade"
   }
- ]
+ ],
+ "loop": true
 }

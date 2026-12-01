@@ -1,0 +1,77 @@
+{
+ "id": "v16_thalath",
+ "loop": true,
+ "title": "٣ أعمال لا ينقطع أجرها",
+ "source": "رواه مسلم",
+ "music": "bed_2.wav",
+ "lines": [
+  {
+   "kind": "cap",
+   "text": "بعد موتك… ماذا يبقى لك؟",
+   "en": "After you die… what stays with you?",
+   "scene": "dawn",
+   "pose": "walk",
+   "dur": 2.6
+  },
+  {
+   "kind": "dua",
+   "text": "إذا مات الإنسان انقطع عنه عمله إلا من ثلاثة",
+   "en": "When a person dies, his deeds end except for three",
+   "scene": "road",
+   "pose": "walk",
+   "dur": 4.6,
+   "tr": "wipe",
+   "hl": [
+    "ثلاثة"
+   ]
+  },
+  {
+   "kind": "dua",
+   "text": "١. صدقة جارية",
+   "en": "1. A continuing charity",
+   "scene": "mosque_out",
+   "pose": "stand",
+   "dur": 3.2,
+   "prop": "gift",
+   "tr": "iris",
+   "hl": [
+    "جارية"
+   ]
+  },
+  {
+   "kind": "dua",
+   "text": "٢. علم يُنتفع به",
+   "en": "2. Knowledge that benefits others",
+   "scene": "room",
+   "pose": "sit",
+   "dur": 3.2,
+   "prop": "scroll",
+   "tr": "rise",
+   "hl": [
+    "علم"
+   ]
+  },
+  {
+   "kind": "dua",
+   "text": "٣. ولد صالح يدعو له",
+   "en": "3. A righteous child who prays for him",
+   "scene": "family",
+   "pose": "stand",
+   "dur": 3.4,
+   "prop": "heart",
+   "tr": "iris",
+   "hl": [
+    "صالح"
+   ]
+  },
+  {
+   "kind": "cap",
+   "text": "أيّها بدأت؟ ابدأ اليوم 👇",
+   "en": "Which one have you started? Start today",
+   "scene": "dawn",
+   "pose": "walk",
+   "dur": 3.0,
+   "tr": "fade"
+  }
+ ]
+}

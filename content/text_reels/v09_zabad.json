@@ -67,11 +67,11 @@
    "kind": "cap",
    "text": "ابدأ الآن… واكتب: سبحان الله وبحمده 👇",
    "en": "Start now… and write it below",
-   "scene": "light",
-   "pose": "lookup",
-   "prop": "burst",
+   "scene": "dawn",
+   "pose": "walk",
    "tr": "fade",
    "dur": 3.6
   }
- ]
+ ],
+ "loop": true
 }

@@ -1,0 +1,86 @@
+{
+ "id": "v15_salah3",
+ "loop": true,
+ "title": "٣ أذكار بعد كل صلاة",
+ "source": "رواه مسلم · والنسائي وصححه الألباني",
+ "music": "bed_1.wav",
+ "lines": [
+  {
+   "kind": "cap",
+   "text": "بعد كل صلاة… لا تقم مباشرة",
+   "en": "After every prayer… don't get up right away",
+   "scene": "mosque_in_wide",
+   "pose": "sit",
+   "dur": 2.8
+  },
+  {
+   "kind": "dua",
+   "text": "١. أستغفر الله… ثلاثًا",
+   "en": "1. I seek Allah's forgiveness… three times",
+   "scene": "mosque_in",
+   "pose": "kneel",
+   "dur": 3.0,
+   "tr": "wipe",
+   "hl": [
+    "أستغفر"
+   ]
+  },
+  {
+   "kind": "dua",
+   "text": "اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام",
+   "en": "O Allah, You are Peace and from You is peace; blessed are You, Owner of majesty and honour",
+   "scene": "night_sky",
+   "pose": "dua",
+   "dur": 5.2,
+   "tr": "iris",
+   "hl": [
+    "السلام"
+   ]
+  },
+  {
+   "kind": "dua",
+   "text": "٢. سبحان الله، الحمد لله، الله أكبر… ٣٣ لكلٍّ منها",
+   "en": "2. SubhanAllah, Alhamdulillah, Allahu Akbar… 33 times each",
+   "scene": "mosque_in",
+   "pose": "sit",
+   "dur": 4.6,
+   "prop": "tasbih",
+   "tr": "rise"
+  },
+  {
+   "kind": "dua",
+   "text": "٣. آية الكرسي",
+   "en": "3. Ayat al-Kursi",
+   "scene": "mosque_out",
+   "pose": "stand",
+   "dur": 2.8,
+   "prop": "lamp",
+   "tr": "iris",
+   "hl": [
+    "الكرسي"
+   ]
+  },
+  {
+   "kind": "dua",
+   "text": "من قرأها دبر كل صلاة لم يمنعه من دخول الجنة إلا أن يموت",
+   "en": "Whoever recites it after every prayer, nothing keeps him from Paradise but death",
+   "scene": "garden",
+   "pose": "lookup",
+   "dur": 5.6,
+   "prop": "gates",
+   "tr": "rise",
+   "hl": [
+    "الجنة"
+   ]
+  },
+  {
+   "kind": "cap",
+   "text": "احفظه حتى لا تنساه 🤍",
+   "en": "Save it so you don't forget",
+   "scene": "mosque_in_wide",
+   "pose": "sit",
+   "dur": 2.6,
+   "tr": "fade"
+  }
+ ]
+}

@@ -2,7 +2,7 @@
  "id": "v11_yunus",
  "title": "دعوة ذي النون",
  "audio": "voice/v11_yunus/audio.wav",
- "durationSec": 26.9,
+ "durationSec": 24.7,
  "source": "رواه الترمذي · صححه الألباني",
  "handle": "@light.in.dunya",
  "segments": [
@@ -263,8 +263,8 @@
    "start": 20.5,
    "end": 22.42,
    "text": "ادعُ بها الآن في حاجتك 🤲",
-   "scene": "mosque_in",
-   "pose": "kneel",
+   "scene": "sea",
+   "pose": "lookup",
    "words": [
     {
      "s": 20.5,
@@ -297,11 +297,12 @@
      "w": "🤲"
     }
    ],
-   "sceneEnd": 23.7,
+   "sceneEnd": 24.7,
    "tr": "fade",
    "en": "Call with it now, for what you need"
   }
  ],
  "speechEnd": 23.7,
- "cta": true
+ "cta": false,
+ "loop": true
 }
