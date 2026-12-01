@@ -1,0 +1,73 @@
+{
+ "id": "v13_dua",
+ "title": "دعاء يختار لك الخير",
+ "source": "رواه النسائي · صححه الألباني",
+ "music": "bed_2.wav",
+ "tail": 3.2,
+ "lines": [
+  {
+   "kind": "cap",
+   "text": "لا تعرف ما الخير لك؟",
+   "en": "You don't know what is best for you?",
+   "scene": "rain",
+   "pose": "sit",
+   "dur": 2.8
+  },
+  {
+   "kind": "cap",
+   "text": "كان النبي ﷺ يدعو بهذا الدعاء",
+   "en": "The Prophet ﷺ used to make this dua",
+   "scene": "mosque_out",
+   "pose": "walk",
+   "dur": 3.0,
+   "tr": "wipe"
+  },
+  {
+   "kind": "dua",
+   "text": "اللهم بعلمك الغيب وقدرتك على الخلق",
+   "en": "O Allah, by Your knowledge of the unseen and Your power over creation",
+   "scene": "night_sky",
+   "pose": "dua",
+   "dur": 5.0,
+   "prop": "star",
+   "tr": "iris",
+   "hl": [
+    "الغيب"
+   ]
+  },
+  {
+   "kind": "dua",
+   "text": "أحيني ما علمت الحياة خيرًا لي",
+   "en": "keep me alive as long as You know life is good for me",
+   "scene": "dawn",
+   "pose": "walk",
+   "dur": 4.6,
+   "tr": "rise",
+   "hl": [
+    "خيرًا"
+   ]
+  },
+  {
+   "kind": "dua",
+   "text": "وتوفني إذا علمت الوفاة خيرًا لي",
+   "en": "and take me when You know death is good for me",
+   "scene": "tree",
+   "pose": "sit",
+   "dur": 4.6,
+   "tr": "iris",
+   "hl": [
+    "خيرًا"
+   ]
+  },
+  {
+   "kind": "cap",
+   "text": "سلّم أمرك لمن يعلم الغيب 🤍",
+   "en": "Leave your matter to the One who knows the unseen",
+   "scene": "light",
+   "pose": "lookup",
+   "dur": 3.4,
+   "prop": "heart",
+   "tr": "fade"
+  }
+ ]
+}

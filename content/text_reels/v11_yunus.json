@@ -1,0 +1,70 @@
+{
+ "id": "v11_yunus",
+ "title": "دعوة ذي النون",
+ "source": "رواه الترمذي · صححه الألباني",
+ "music": "bed_2.wav",
+ "tail": 3.2,
+ "lines": [
+  {
+   "kind": "cap",
+   "text": "في ظلمة الليل… والبحر… وبطن الحوت",
+   "en": "In the dark of night… the sea… the belly of the whale",
+   "scene": "sea",
+   "pose": "lookup",
+   "dur": 3.4
+  },
+  {
+   "kind": "cap",
+   "text": "دعا يونس عليه السلام بكلمات",
+   "en": "Yunus (peace be upon him) called with a few words",
+   "scene": "storm",
+   "pose": "dua",
+   "dur": 3.0,
+   "tr": "wipe"
+  },
+  {
+   "kind": "dua",
+   "text": "لا إله إلا أنت سبحانك إني كنت من الظالمين",
+   "en": "There is no god but You, glory be to You, I was among the wrongdoers",
+   "scene": "night_sky",
+   "pose": "dua",
+   "dur": 5.4,
+   "prop": "lamp",
+   "tr": "iris",
+   "hl": [
+    "سبحانك"
+   ]
+  },
+  {
+   "kind": "cap",
+   "text": "قال رسول الله ﷺ:",
+   "en": "The Prophet ﷺ said:",
+   "scene": "road",
+   "pose": "walk",
+   "dur": 2.4,
+   "tr": "wipe"
+  },
+  {
+   "kind": "dua",
+   "text": "لم يدعُ بها رجلٌ مسلمٌ في شيءٍ قطّ إلا استجاب الله له",
+   "en": "No Muslim ever calls with it for anything, except that Allah answers him",
+   "scene": "dawn",
+   "pose": "lookup",
+   "dur": 5.8,
+   "prop": "burst",
+   "tr": "rise",
+   "hl": [
+    "استجاب"
+   ]
+  },
+  {
+   "kind": "cap",
+   "text": "ادعُ بها الآن في حاجتك 🤲",
+   "en": "Call with it now, for what you need",
+   "scene": "mosque_in",
+   "pose": "kneel",
+   "dur": 3.2,
+   "tr": "fade"
+  }
+ ]
+}

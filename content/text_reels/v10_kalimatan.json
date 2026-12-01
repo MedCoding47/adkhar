@@ -1,0 +1,75 @@
+{
+ "id": "v10_kalimatan",
+ "title": "كلمتان ثقيلتان في الميزان",
+ "source": "متفق عليه",
+ "music": "bed_1.wav",
+ "tail": 3.2,
+ "lines": [
+  {
+   "kind": "cap",
+   "text": "كلمتان… تأخذان ثانيتين فقط",
+   "en": "Two phrases… they take two seconds",
+   "scene": "dawn",
+   "pose": "walk",
+   "dur": 2.8
+  },
+  {
+   "kind": "cap",
+   "text": "لكنهما ثقيلتان يوم القيامة",
+   "en": "but they are heavy on the Day of Judgement",
+   "scene": "light",
+   "pose": "lookup",
+   "dur": 3.0,
+   "prop": "scale",
+   "tr": "wipe"
+  },
+  {
+   "kind": "dua",
+   "text": "كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن",
+   "en": "Two words light on the tongue, heavy on the scale, beloved to the Most Merciful",
+   "scene": "mosque_out",
+   "pose": "stand",
+   "dur": 5.6,
+   "tr": "iris",
+   "hl": [
+    "ثقيلتان",
+    "الرحمن"
+   ]
+  },
+  {
+   "kind": "dua",
+   "text": "سبحان الله وبحمده",
+   "en": "Glory be to Allah and praise be to Him",
+   "scene": "night_sky",
+   "pose": "dua",
+   "dur": 3.6,
+   "prop": "star",
+   "tr": "rise",
+   "hl": [
+    "وبحمده"
+   ]
+  },
+  {
+   "kind": "dua",
+   "text": "سبحان الله العظيم",
+   "en": "Glory be to Allah the Almighty",
+   "scene": "mosque_in",
+   "pose": "sit",
+   "dur": 3.6,
+   "prop": "tasbih",
+   "tr": "iris",
+   "hl": [
+    "العظيم"
+   ]
+  },
+  {
+   "kind": "cap",
+   "text": "قلها الآن… واكتبها في التعليقات 👇",
+   "en": "Say it now… and write it below",
+   "scene": "garden",
+   "pose": "sit",
+   "dur": 3.4,
+   "tr": "fade"
+  }
+ ]
+}

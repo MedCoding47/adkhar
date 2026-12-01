@@ -118,10 +118,17 @@ English line) + our own music with a soft chime per line. No borrowed audio.
 5. `python -I -X utf8 tools/render_reel.py vNN_<name>`, check a contact sheet, write the caption
    (`Exports/stories/vNN_<name>.txt`), copy both into `ready to go/`. One reel per slot.
 
-Queue on 01/12 14:50 (oldest file first): v07_naar 01/12 18:30 · v01_taj (repost) 02/12 07:30 ·
-v08_kanz 02/12 13:30 · v04_naum (repost) 02/12 18:30 · v09_zabad 03/12 07:30.
+Queue on 01/12 16:40 (oldest file first): v07_naar 01/12 18:30 · v01_taj (repost) 02/12 07:30 ·
+v08_kanz 02/12 13:30 · v04_naum (repost) 02/12 18:30 · v09_zabad 03/12 07:30 · v10_kalimatan 03/12 13:30 ·
+v05_qunut (repost, it got 2 views when posted 9 min before salawat33) 03/12 18:30 · v12_istighfar 04/12 07:30 ·
+v11_yunus 04/12 13:30 · v13_dua (text remake of v02_dua, which was 74 s and borrowed-voice) 04/12 18:30.
 v03_hifz was reposted 01/12 13:39 (https://www.instagram.com/reel/DgaGdBcMWzL/). The user deletes
-the old versions of v01/v03/v04 in the app.
+or archives the old versions of v01/v03/v04/v05 in the app (the API cannot delete or edit posted reels).
+
+**The new format works (01/12 16:00):** the v03 repost (designed cover, cover title at frame 0, text in
+the safe area, send ask in the caption) got 1,451 views, 1,011 reach, 124 likes, 31 saves and 42 shares
+in 2.5 hours. The same reel's first version got 13 views. It still uses the borrowed voice, so the
+packaging mattered more than the audio. Keep the "N things that protect you" type of title.
 
 ## Why our views are low (data, 01/12/2026 13:50)
 

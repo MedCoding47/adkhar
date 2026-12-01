@@ -1,0 +1,83 @@
+{
+ "id": "v12_istighfar",
+ "title": "سيد الاستغفار",
+ "source": "رواه البخاري",
+ "music": "bed_3.wav",
+ "tail": 3.2,
+ "lines": [
+  {
+   "kind": "cap",
+   "text": "أعظم صيغة للاستغفار… علّمها النبي ﷺ",
+   "en": "The greatest way to seek forgiveness, taught by the Prophet ﷺ",
+   "scene": "mosque_out",
+   "pose": "walk",
+   "dur": 3.2
+  },
+  {
+   "kind": "dua",
+   "text": "اللهم أنت ربي لا إله إلا أنت",
+   "en": "O Allah, You are my Lord, there is no god but You",
+   "scene": "night_sky",
+   "pose": "dua",
+   "dur": 4.6,
+   "tr": "iris",
+   "hl": [
+    "ربي"
+   ]
+  },
+  {
+   "kind": "dua",
+   "text": "خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت",
+   "en": "You created me and I am Your servant, and I keep Your covenant as best I can",
+   "scene": "dawn",
+   "pose": "stand",
+   "dur": 5.4,
+   "tr": "rise"
+  },
+  {
+   "kind": "dua",
+   "text": "أعوذ بك من شر ما صنعت",
+   "en": "I seek refuge in You from the evil I have done",
+   "scene": "storm",
+   "pose": "kneel",
+   "dur": 4.0,
+   "prop": "shield",
+   "tr": "wipe"
+  },
+  {
+   "kind": "dua",
+   "text": "أبوء لك بنعمتك عليّ، وأبوء بذنبي",
+   "en": "I acknowledge Your blessing upon me, and I acknowledge my sin",
+   "scene": "room",
+   "pose": "sit",
+   "dur": 4.2,
+   "tr": "iris"
+  },
+  {
+   "kind": "dua",
+   "text": "فاغفر لي، فإنه لا يغفر الذنوب إلا أنت",
+   "en": "So forgive me, for none forgives sins but You",
+   "scene": "light",
+   "pose": "lookup",
+   "dur": 4.6,
+   "prop": "burst",
+   "tr": "rise",
+   "hl": [
+    "فاغفر"
+   ]
+  },
+  {
+   "kind": "cap",
+   "text": "من قالها موقنًا بها فمات من يومه… فهو من أهل الجنة",
+   "en": "Whoever says it with certainty and dies that day is among the people of Paradise",
+   "scene": "garden",
+   "pose": "sit",
+   "dur": 5.0,
+   "prop": "gates",
+   "tr": "fade",
+   "hl": [
+    "الجنة"
+   ]
+  }
+ ]
+}
