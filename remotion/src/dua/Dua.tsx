@@ -11,7 +11,7 @@ import { SCENES } from "./Scenes";
 const amiri = loadAmiri("normal", { weights: ["400", "700"], subsets: ["arabic"] });
 type W = { w: string; s: number; e: number };
 type Seg = { kind: "cap" | "dua"; start: number; end: number; sceneEnd: number; text: string; scene: string; pose: Pose; words: W[];
-  prop?: string; propAt?: number; tr?: "fade" | "iris" | "wipe" | "rise"; hl?: string[] };
+  prop?: string; propAt?: number; tr?: "fade" | "iris" | "wipe" | "rise"; hl?: string[]; en?: string };
 export type DuaProps = { id: string; title: string; audio: string; durationSec: number; source: string; handle: string; segments: Seg[]; speechEnd?: number; cta?: boolean; hook?: Hook; hookEnd?: number };
 
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -63,9 +63,9 @@ const Line: React.FC<{ seg: Seg; t: number }> = ({ seg, t }) => {
   const n = toks.length, ws = seg.words;
   const dua = seg.kind === "dua";
   const o = interpolate(t, [seg.start - 0.25, seg.start + 0.15, seg.sceneEnd - 0.2, seg.sceneEnd + 0.1], [0, 1, 1, 0], cl);
-  const size = dua ? (n <= 4 ? 78 : n <= 7 ? 68 : 58) : 50;
+  const size = dua ? (n <= 2 ? 112 : n <= 4 ? 78 : n <= 7 ? 68 : 58) : n <= 4 ? 60 : 50;
   return (
-    <div style={{ position: "absolute", top: 1150, left: 90, right: 150, height: 320, display: "flex", alignItems: "center", justifyContent: "center", direction: "rtl", opacity: o }}>
+    <div style={{ position: "absolute", top: 1150, left: 90, right: 150, height: 320, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", direction: "rtl", opacity: o }}>
       <div style={{ fontFamily: dua ? amiri.fontFamily : F.ar, fontWeight: dua ? 700 : 600, fontSize: size, lineHeight: dua ? 1.9 : 1.5, color: C.text, textAlign: "center", textShadow: "0 4px 24px rgba(0,0,0,0.85)" }}>
         {toks.map((w, i) => {
           const at = ws.length ? ws[Math.min(ws.length - 1, Math.floor((i * ws.length) / n))].s : seg.start + (i / n) * (seg.end - seg.start);
@@ -77,6 +77,9 @@ const Line: React.FC<{ seg: Seg; t: number }> = ({ seg, t }) => {
           );
         })}
       </div>
+      {seg.en && (
+        <div style={{ direction: "ltr", fontFamily: F.ar, fontWeight: 500, fontSize: 32, lineHeight: 1.35, color: "rgba(242,235,221,0.8)", textAlign: "center", marginTop: 10, maxWidth: 820, textShadow: "0 3px 16px rgba(0,0,0,0.9)", opacity: interpolate(t, [seg.start + 0.35, seg.start + 0.85], [0, 1], cl) }}>{seg.en}</div>
+      )}
     </div>
   );
 };

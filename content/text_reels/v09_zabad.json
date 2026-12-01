@@ -1,0 +1,77 @@
+{
+ "id": "v09_zabad",
+ "title": "مئة مرة… تُمحى خطاياك",
+ "source": "متفق عليه",
+ "music": "bed_3.wav",
+ "tail": 3.2,
+ "lines": [
+  {
+   "kind": "cap",
+   "text": "دقيقة واحدة من يومك…",
+   "en": "One minute of your day…",
+   "scene": "dawn",
+   "pose": "walk",
+   "dur": 2.8
+  },
+  {
+   "kind": "cap",
+   "text": "تمحو خطاياك ولو كانت مثل زبد البحر",
+   "en": "erases your sins, even if they are like the foam of the sea",
+   "scene": "sea",
+   "pose": "lookup",
+   "prop": "foam",
+   "tr": "wipe",
+   "dur": 4.0
+  },
+  {
+   "kind": "dua",
+   "text": "مَن قال: سبحان الله وبحمده",
+   "en": "Whoever says: Glory be to Allah and praise be to Him",
+   "scene": "mosque_in",
+   "pose": "sit",
+   "prop": "tasbih",
+   "tr": "iris",
+   "hl": [
+    "وبحمده"
+   ],
+   "dur": 4.4
+  },
+  {
+   "kind": "dua",
+   "text": "في يومٍ مئةَ مرة",
+   "en": "a hundred times in a day",
+   "scene": "night_sky",
+   "pose": "dua",
+   "prop": "star",
+   "tr": "rise",
+   "hl": [
+    "مئةَ"
+   ],
+   "dur": 3.2
+  },
+  {
+   "kind": "dua",
+   "text": "حُطَّت خطاياه وإن كانت مثل زَبَد البحر",
+   "en": "his sins are wiped away, even if they are like the foam of the sea",
+   "scene": "sea",
+   "pose": "dua",
+   "prop": "foam",
+   "tr": "iris",
+   "hl": [
+    "زَبَد",
+    "البحر"
+   ],
+   "dur": 5.0
+  },
+  {
+   "kind": "cap",
+   "text": "ابدأ الآن… واكتب: سبحان الله وبحمده 👇",
+   "en": "Start now… and write it below",
+   "scene": "light",
+   "pose": "lookup",
+   "prop": "burst",
+   "tr": "fade",
+   "dur": 3.6
+  }
+ ]
+}

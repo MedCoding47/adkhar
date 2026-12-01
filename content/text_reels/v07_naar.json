@@ -1,0 +1,115 @@
+{
+ "id": "v07_naar",
+ "title": "٤ صفات… تحميك من النار",
+ "source": "رواه الترمذي · صححه الألباني",
+ "music": "bed_1.wav",
+ "tail": 3.2,
+ "lines": [
+  {
+   "kind": "cap",
+   "text": "هل تريد أن تَحرُمَ عليك النار؟",
+   "en": "Do you want the Fire to be forbidden for you?",
+   "scene": "night_sky",
+   "pose": "lookup",
+   "dur": 3.4
+  },
+  {
+   "kind": "cap",
+   "text": "النبي ﷺ ذكر ٤ صفات…",
+   "en": "The Prophet ﷺ named four traits…",
+   "scene": "mosque_out",
+   "pose": "walk",
+   "tr": "wipe",
+   "dur": 2.8
+  },
+  {
+   "kind": "dua",
+   "text": "ألا أخبركم بمن يَحرُمُ على النار، أو بمن تَحرُمُ عليه النار؟",
+   "en": "Shall I not tell you who is forbidden for the Fire, and for whom the Fire is forbidden?",
+   "scene": "dawn",
+   "pose": "lookup",
+   "prop": "shield",
+   "tr": "iris",
+   "hl": [
+    "النار"
+   ],
+   "dur": 6.2
+  },
+  {
+   "kind": "dua",
+   "text": "قريبٌ",
+   "en": "Close to people",
+   "scene": "family",
+   "pose": "walk",
+   "prop": "heart",
+   "tr": "rise",
+   "hl": [
+    "قريبٌ"
+   ],
+   "dur": 2.3
+  },
+  {
+   "kind": "dua",
+   "text": "هيِّنٌ",
+   "en": "Easy-going",
+   "scene": "street",
+   "pose": "talk",
+   "tr": "wipe",
+   "hl": [
+    "هيِّنٌ"
+   ],
+   "dur": 2.3
+  },
+  {
+   "kind": "dua",
+   "text": "ليِّنٌ",
+   "en": "Gentle",
+   "scene": "garden",
+   "pose": "stand",
+   "prop": "heart",
+   "tr": "rise",
+   "hl": [
+    "ليِّنٌ"
+   ],
+   "dur": 2.3
+  },
+  {
+   "kind": "dua",
+   "text": "سهلٌ",
+   "en": "Easy to deal with",
+   "scene": "table",
+   "pose": "sit",
+   "prop": "gift",
+   "tr": "wipe",
+   "hl": [
+    "سهلٌ"
+   ],
+   "dur": 2.3
+  },
+  {
+   "kind": "dua",
+   "text": "على كلِّ قريبٍ هيِّنٍ ليِّنٍ سهلٍ",
+   "en": "Upon everyone who is close, easy-going, gentle and easy to deal with",
+   "scene": "light",
+   "pose": "lookup",
+   "prop": "burst",
+   "tr": "iris",
+   "hl": [
+    "قريبٍ",
+    "هيِّنٍ",
+    "ليِّنٍ",
+    "سهلٍ"
+   ],
+   "dur": 4.6
+  },
+  {
+   "kind": "cap",
+   "text": "أيُّها فيك؟ اكتبها في التعليقات 👇",
+   "en": "Which one do you have? Write it below",
+   "scene": "mosque_in",
+   "pose": "sit",
+   "tr": "fade",
+   "dur": 3.2
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "id": "v08_kanz",
+ "title": "كنزٌ من كنوز الجنة",
+ "source": "متفق عليه",
+ "music": "bed_2.wav",
+ "tail": 3.2,
+ "lines": [
+  {
+   "kind": "cap",
+   "text": "هل تعرف كنزًا من كنوز الجنة؟",
+   "en": "Do you know a treasure of Paradise?",
+   "scene": "night_sky",
+   "pose": "lookup",
+   "prop": "star",
+   "dur": 3.2
+  },
+  {
+   "kind": "cap",
+   "text": "قال النبي ﷺ لأبي موسى:",
+   "en": "The Prophet ﷺ said to Abu Musa:",
+   "scene": "road",
+   "pose": "walk",
+   "tr": "wipe",
+   "dur": 2.8
+  },
+  {
+   "kind": "dua",
+   "text": "ألا أدلُّك على كنزٍ من كنوز الجنة؟",
+   "en": "Shall I guide you to a treasure from the treasures of Paradise?",
+   "scene": "mosque_out",
+   "pose": "stand",
+   "prop": "gift",
+   "tr": "iris",
+   "hl": [
+    "كنزٍ",
+    "الجنة؟"
+   ],
+   "dur": 4.8
+  },
+  {
+   "kind": "dua",
+   "text": "لا حولَ ولا قوَّةَ إلا بالله",
+   "en": "There is no might nor power except with Allah",
+   "scene": "light",
+   "pose": "lookup",
+   "prop": "burst",
+   "tr": "rise",
+   "hl": [
+    "بالله"
+   ],
+   "dur": 4.6
+  },
+  {
+   "kind": "cap",
+   "text": "عند التعب… عند الهمّ… عند العجز",
+   "en": "When tired… when worried… when helpless",
+   "scene": "storm",
+   "pose": "dua",
+   "prop": "shield",
+   "tr": "wipe",
+   "dur": 3.8
+  },
+  {
+   "kind": "dua",
+   "text": "لا حولَ ولا قوَّةَ إلا بالله",
+   "en": "There is no might nor power except with Allah",
+   "scene": "dawn",
+   "pose": "dua",
+   "tr": "iris",
+   "hl": [
+    "بالله"
+   ],
+   "dur": 3.8
+  },
+  {
+   "kind": "cap",
+   "text": "قلها الآن… واكتبها في التعليقات 👇",
+   "en": "Say it now… and write it below",
+   "scene": "mosque_in",
+   "pose": "sit",
+   "prop": "tasbih",
+   "tr": "fade",
+   "dur": 3.4
+  }
+ ]
+}
