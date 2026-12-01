@@ -101,6 +101,28 @@ What we take from them, plus what the big accounts do:
     3-5 hashtags.
 12. **Before the final render:** look at a contact sheet of the whole reel.
 
+## Text reels (the format from 01/12: music + text, no voice)
+
+The user cannot record and chose reels like the salawat one: our scenes + on-screen text (+ an
+English line) + our own music with a soft chime per line. No borrowed audio.
+
+1. Pick an idea that works in the niche (viral accounts: mohammedelheddad, 7snaat_time,
+   abyat.motion) and a hadith/dua; **verify it** in `content/sources/hadith_nasai_dl/*.json` or a
+   trusted source, and show the source.
+2. Write `content/text_reels/vNN_<name>.json` (see v07_naar / v08_kanz / v09_zabad): lines of kind
+   `cap` (our words) or `dua` (the verified text), each with `en`, `scene`, `pose`, `prop`, `tr`, `hl`.
+   One strong picture per idea; one word per line works well for lists ("قريبٌ… هيِّنٌ…").
+3. `python -I -X utf8 tools/text_reel.py content/text_reels/vNN_<name>.json` (audio + timing; refuses > 45 s)
+4. Add it to `content/covers.json` (use `hookTop: 235, hookScale: 0.68` when the man stands high),
+   `python -I -X utf8 tools/make_covers.py vNN_<name>`, push `covers/`.
+5. `python -I -X utf8 tools/render_reel.py vNN_<name>`, check a contact sheet, write the caption
+   (`Exports/stories/vNN_<name>.txt`), copy both into `ready to go/`. One reel per slot.
+
+Queue on 01/12 14:50 (oldest file first): v07_naar 01/12 18:30 · v01_taj (repost) 02/12 07:30 ·
+v08_kanz 02/12 13:30 · v04_naum (repost) 02/12 18:30 · v09_zabad 03/12 07:30.
+v03_hifz was reposted 01/12 13:39 (https://www.instagram.com/reel/DgaGdBcMWzL/). The user deletes
+the old versions of v01/v03/v04 in the app.
+
 ## Why our views are low (data, 01/12/2026 13:50)
 
 | Reel | Audio | Reach | Avg watch |
