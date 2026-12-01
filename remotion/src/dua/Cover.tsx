@@ -63,17 +63,17 @@ export const Cover: React.FC<CoverProps> = (p) => {
 
 // Opening of every reel: the cover's title over the first scene, fully visible at frame 0
 // (Instagram's first frame and the hook are the same), then it lifts away at `end` seconds.
-export type Hook = { pill?: string; title: string[]; hl?: string[]; size?: number };
+export type Hook = { pill?: string; title: string[]; hl?: string[]; size?: number; top?: number; scale?: number };
 export const HookTitle: React.FC<{ t: number; end: number; hook?: Hook; top?: number }> = ({ t, end, hook, top = 300 }) => {
   if (!hook || t > end + 0.6) return null;
   const out = interpolate(t, [end, end + 0.4], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const breathe = 1 + 0.025 * Math.min(1, t / end);
   return (
-    <div style={{ position: "absolute", top, left: 90, right: 150, direction: "rtl", textAlign: "center", opacity: out, transform: `translateY(${(1 - out) * -40}px) scale(${breathe})` }}>
+    <div style={{ position: "absolute", top: hook.top ?? top, left: 90, right: 150, direction: "rtl", textAlign: "center", opacity: out, transform: `translateY(${(1 - out) * -40}px) scale(${breathe})` }}>
       {hook.pill && (
         <div style={{ display: "inline-block", fontFamily: F.ar, fontWeight: 600, fontSize: 34, color: GOLD, border: `2px solid ${GOLD}`, borderRadius: 40, padding: "8px 32px 12px", background: "rgba(11,9,7,0.5)" }}>{hook.pill}</div>
       )}
-      <div style={{ fontFamily: amiri.fontFamily, fontWeight: 700, fontSize: Math.round((hook.size ?? 164) * 0.82), lineHeight: 1.2, color: CREAM, marginTop: 26, textShadow: "0 6px 30px rgba(0,0,0,0.95)" }}>
+      <div style={{ fontFamily: amiri.fontFamily, fontWeight: 700, fontSize: Math.round((hook.size ?? 164) * (hook.scale ?? 0.82)), lineHeight: 1.2, color: CREAM, marginTop: 26, textShadow: "0 6px 30px rgba(0,0,0,0.95)" }}>
         {hook.title.map((l, i) => <Title key={i} line={l} hl={hook.hl ?? []} />)}
       </div>
       <div style={{ width: 200, height: 3, margin: "20px auto 0", background: `linear-gradient(90deg, rgba(242,196,138,0), ${GOLD}, rgba(242,196,138,0))` }} />

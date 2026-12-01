@@ -11,7 +11,8 @@
    "21:00"
   ],
   "2026-12-01": [
-   "07:30"
+   "07:30",
+   "13:30"
   ]
  },
  "posts": [
@@ -23,8 +24,8 @@
    "at": "2026-11-29T14:31",
    "story": "v01_taj",
    "stats": {
-    "views": 170,
-    "reach": 147,
+    "views": 175,
+    "reach": 149,
     "saved": 3,
     "shares": 1
    }
@@ -37,8 +38,8 @@
    "at": "2026-11-29T21:35",
    "story": "v02_dua",
    "stats": {
-    "views": 28,
-    "reach": 20,
+    "views": 57,
+    "reach": 40,
     "saved": 0,
     "shares": 1
    }
@@ -51,8 +52,8 @@
    "at": "2026-11-29T23:01",
    "story": "v04_naum",
    "stats": {
-    "views": 8,
-    "reach": 2,
+    "views": 12,
+    "reach": 3,
     "saved": 0,
     "shares": 0
    }
@@ -63,9 +64,51 @@
    "link": "https://www.instagram.com/reel/DgW8sLrhh8r/",
    "slot": "07:30",
    "at": "2026-11-30T08:16",
+   "story": "v03_hifz",
+   "stats": {
+    "views": 13,
+    "reach": 5,
+    "saved": 0,
+    "shares": 0
+   }
+  },
+  {
+   "file": "v05_qunut.mp4",
+   "media_id": "18132997978855967",
+   "link": "https://www.instagram.com/reel/DgYmFfUBIf_/",
+   "slot": null,
+   "at": "2026-11-30T23:37",
+   "story": "v05_qunut",
+   "stats": {
+    "views": 0,
+    "reach": 0,
+    "saved": 0,
+    "shares": 0
+   }
+  },
+  {
+   "file": "v06_salawat33.mp4",
+   "media_id": "18115333334230449",
+   "link": "https://www.instagram.com/reel/DgYnA_4h8_R/",
+   "slot": null,
+   "at": "2026-11-30T23:46",
+   "story": "v06_salawat33",
+   "stats": {
+    "views": 0,
+    "reach": 0,
+    "saved": 0,
+    "shares": 0
+   }
+  },
+  {
+   "file": "v03_hifz.mp4",
+   "media_id": "18149928787605962",
+   "link": "https://www.instagram.com/reel/DgaGdBcMWzL/",
+   "slot": "13:30",
+   "at": "2026-12-01T13:39",
    "story": "v03_hifz"
   }
  ],
  "made_stories": [],
- "insights_day": "2026-11-30"
+ "insights_day": "2026-12-01"
 }

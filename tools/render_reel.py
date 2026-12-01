@@ -3,6 +3,7 @@
 Usage: python -I -X utf8 tools/render_reel.py v05_qunut [out.mp4] [--frames=0-90 ...remotion flags]
   - voice reels: props from remotion/public/voice/<stem>/props.json (made by voice_reel.py)
   - salawat count-along: any stem with "salawat" (audio from tools/salawat_audio.py)
+  - story reels (v01_taj): props from remotion/public/stories/<stem>/props.json
   - the opening title comes from content/covers.json[<stem>] (same entry as the cover image)
 Default output: Exports/stories/<stem>.mp4 (h264, crf 16, audio 256k).
 """
@@ -17,8 +18,11 @@ CFG = json.loads((ROOT / "content" / "config.json").read_text("utf-8"))
 covers = json.loads((ROOT / "content" / "covers.json").read_text("utf-8"))
 
 voice = ROOT / "remotion" / "public" / "voice" / stem / "props.json"
+story = ROOT / "remotion" / "public" / "stories" / stem / "props.json"
 if voice.exists():
     comp, props = "Dua", json.loads(voice.read_text("utf-8"))
+elif story.exists():
+    comp, props = "Story", json.loads(story.read_text("utf-8"))
 elif "salawat" in stem:
     comp = "Salawat"
     prm = ROOT / "remotion" / "public" / "salawat" / stem / "params.json"
@@ -30,6 +34,7 @@ else:
 c = covers.get(stem)
 if c:
     props["hook"] = {k: c[k] for k in ("pill", "title", "hl", "size") if k in c}
+    props["hook"].update({k: c[f"hook{k.title()}"] for k in ("top", "scale") if f"hook{k.title()}" in c})  # per-reel opening position
 else:
     print(f"warning: {stem} has no entry in content/covers.json, so no cover title at the start")
 

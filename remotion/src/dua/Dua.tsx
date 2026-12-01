@@ -135,7 +135,7 @@ export const Dua: React.FC<DuaProps> = (p) => {
         const dur = s.sceneEnd - st;
         return (
           <Sequence key={i} from={Math.round(st * fps)} durationInFrames={Math.max(1, Math.round((dur + XF) * fps))} layout="none">
-            <Scene seg={s} dur={dur} idx={i} hold={i === 0 && p.hook ? (p.hookEnd ?? 1.8) + 0.3 : 0} />
+            <Scene seg={s} dur={dur} idx={i} hold={p.hook ? Math.max(0, (p.hookEnd ?? 1.8) + 0.3 - st) : 0} />
           </Sequence>
         );
       })}

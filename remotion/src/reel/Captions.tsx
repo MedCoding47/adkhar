@@ -23,7 +23,7 @@ export const chunkWords = (words: Word[]) => {
   return chunks;
 };
 
-export const Captions: React.FC<{ words: Word[]; y?: number }> = ({ words, y = 0.72 }) => {
+export const Captions: React.FC<{ words: Word[]; y?: number; pad?: [number, number] }> = ({ words, y = 0.72, pad = [72, 72] }) => {
   const frame = useCurrentFrame();
   const { fps, height } = useVideoConfig();
   const t = frame / fps;
@@ -44,8 +44,8 @@ export const Captions: React.FC<{ words: Word[]; y?: number }> = ({ words, y = 0
       style={{
         position: "absolute",
         top: height * y,
-        left: 72,
-        right: 72,
+        left: pad[0],
+        right: pad[1],
         direction: "rtl",
         display: "flex",
         flexWrap: "wrap",

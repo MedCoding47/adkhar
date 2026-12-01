@@ -6,12 +6,13 @@ import { AbsoluteFill, Audio, interpolate, random, Sequence, staticFile, useCurr
 import { Captions, Word } from "../reel/Captions";
 import { Bean, mix, SvgDefs } from "../reel/Cartoon";
 import { C, EASE, F } from "../reel/theme";
+import { Hook, HookTitle } from "../dua/Cover";
 
 const amiri = loadAmiri("normal", { weights: ["400", "700"], subsets: ["arabic"] });
 const amiriQ = loadAmiriQuran("normal", { weights: ["400"], subsets: ["arabic"] });
 
 type Seg = { kind: "beat" | "intro" | "hadith" | "resolve" | "cta"; scene: string; lamp: number; say: string; start: number; end: number; sceneEnd: number; words: Word[]; text?: string; source?: string; verse?: boolean };
-export type StoryProps = { id: string; title: string; audio: string; durationSec: number; source: string; context: string; hadith: string; cta: string; handle: string; segments: Seg[]; credit?: string };
+export type StoryProps = { id: string; title: string; audio: string; durationSec: number; source: string; context: string; hadith: string; cta: string; handle: string; segments: Seg[]; credit?: string; hook?: Hook; hookEnd?: number };
 
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = { ...cl, easing: EASE };
@@ -253,7 +254,7 @@ const Reveal: React.FC<{ p: StoryProps; t: number; intro: Seg; had: Seg }> = ({ 
         <path d="M 470 0 L 610 0 L 820 1920 L 260 1920 Z" fill={C.glow} opacity={0.1 * beam} filter="url(#blur30)" />
         <rect x={530} y={0} width={20} height={1920} fill={C.glow} opacity={0.12 * beam} filter="url(#blur12)" />
       </svg>
-      <div style={{ position: "absolute", top: 560, bottom: 700, left: 80, right: 80, display: "flex", alignItems: "center", justifyContent: "center", direction: "rtl" }}>
+      <div style={{ position: "absolute", top: 560, bottom: 700, left: 90, right: 150, display: "flex", alignItems: "center", justifyContent: "center", direction: "rtl" }}>
         <div style={{ fontFamily: isVerse ? amiriQ.fontFamily : amiri.fontFamily, fontSize: size, lineHeight: 1.85, color: C.text, textAlign: "center", textShadow: "0 4px 30px rgba(0,0,0,0.6)" }}>
           {isVerse && <span style={{ color: C.accent }}>﴿ </span>}
           {toks.map((w, i) => {
@@ -274,11 +275,11 @@ const Reveal: React.FC<{ p: StoryProps; t: number; intro: Seg; had: Seg }> = ({ 
   );
 };
 
-const SceneFrame: React.FC<{ dur: number; children: React.ReactNode }> = ({ dur, children }) => {
+const SceneFrame: React.FC<{ dur: number; first?: boolean; children: React.ReactNode }> = ({ dur, first, children }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = f / fps;
-  const o = interpolate(t, [0, 0.35, dur - 0.25, dur], [0, 1, 1, 0], cl);
+  const o = interpolate(t, [0, 0.35, dur - 0.25, dur], [first ? 1 : 0, 1, 1, 0], cl);
   return (
     <AbsoluteFill style={{ opacity: o, transform: `scale(${1.12 + 0.04 * (t / dur)})`, transformOrigin: "50% 64%" }}>
       <svg width="100%" height="100%" viewBox="0 0 1080 1920">
@@ -318,7 +319,8 @@ export const Story: React.FC<StoryProps> = (p) => {
     .filter((s) => s.kind !== "hadith")
     .flatMap((s) => s.words.map((w, i) => ({ ...w, brk: i === 0 })));
   const ctaIn = interpolate(t, [segs[segs.length - 1].start, segs[segs.length - 1].start + 0.5], [0, 1], ease);
-  const titleIn = interpolate(t, [0.1, 0.6], [0, 1], ease);
+  const hookEnd = p.hook ? p.hookEnd ?? 1.8 : 0;
+  const titleIn = interpolate(t, p.hook ? [hookEnd + 0.45, hookEnd + 0.95] : [0.1, 0.6], [0, 1], ease);
 
   // group consecutive segments that share a scene into one continuous clip
   const blocks: { scene: string; start: number; end: number; lamps: number[] }[] = [];
@@ -344,7 +346,7 @@ export const Story: React.FC<StoryProps> = (p) => {
         if (b.scene === "reveal") return null;
         return (
           <Sequence key={i} from={from} durationInFrames={dur} layout="none">
-            <SceneFrame dur={b.end - b.start}>
+            <SceneFrame dur={b.end - b.start} first={i === 0}>
               <SceneClock name={b.scene} lamp0={l0} lamp1={l1} dur={b.end - b.start} />
             </SceneFrame>
           </Sequence>
@@ -359,7 +361,7 @@ export const Story: React.FC<StoryProps> = (p) => {
         ) : null,
       )}
       {/* title + progress */}
-      <div style={{ position: "absolute", top: 170, left: 72, right: 72, direction: "rtl", opacity: titleIn }}>
+      <div style={{ position: "absolute", top: 230, left: 90, right: 150, direction: "rtl", opacity: titleIn }}>
         <div style={{ display: "flex", gap: 8 }}>
           {segs.map((s, i) => (
             <div key={i} style={{ flex: 1, height: 5, borderRadius: 3, background: t >= s.start ? (s.kind === "hadith" ? C.accent : C.text) : "rgba(242,235,221,0.15)" }} />
@@ -368,9 +370,10 @@ export const Story: React.FC<StoryProps> = (p) => {
         <div style={{ fontFamily: F.ar, fontWeight: 700, fontSize: 52, color: C.text, textAlign: "center", marginTop: 40 }}>{p.title}</div>
         {p.credit && <div style={{ fontFamily: F.ar, fontWeight: 500, fontSize: 26, color: "rgba(242,235,221,0.55)", textAlign: "center", marginTop: 10 }}>{p.credit}</div>}
       </div>
-      {!inHadith && <Captions words={capWords} y={0.71} />}
+      <HookTitle t={t} end={hookEnd} hook={p.hook} />
+      {!inHadith && <Captions words={capWords} y={0.71} pad={[90, 150]} />}
       <div style={{ position: "absolute", top: 1480, width: "100%", textAlign: "center", opacity: ctaIn, fontFamily: F.ar, fontWeight: 500, fontSize: 28, color: "rgba(242,235,221,0.55)" }}>{p.handle}</div>
-      <AbsoluteFill style={{ background: C.bgDeep, opacity: interpolate(t, [0, 0.3, p.durationSec - 0.6, p.durationSec], [1, 0, 0, 1], cl) }} />
+      <AbsoluteFill style={{ background: C.bgDeep, opacity: interpolate(t, [0, p.durationSec - 0.6, p.durationSec], [0, 0, 1], cl) }} />
       <Audio src={staticFile(p.audio)} />
     </AbsoluteFill>
   );

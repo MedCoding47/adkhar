@@ -101,6 +101,32 @@ What we take from them, plus what the big accounts do:
     3-5 hashtags.
 12. **Before the final render:** look at a contact sheet of the whole reel.
 
+## Why our views are low (data, 01/12/2026 13:50)
+
+| Reel | Audio | Reach | Avg watch |
+|---|---|---|---|
+| v06_salawat33 (count-along) | **our own** music + bell | **224** | 5.3 s / 44 s |
+| v01_taj (first post) | borrowed voice | 150 | 6.7 s / 35 s |
+| v02_dua | borrowed voice | 41 | 8.8 s / 74 s |
+| v04_naum | borrowed voice | 4 | 8.3 s / 27 s |
+| v03_hifz | borrowed voice | 5 | 15.1 s / 38 s |
+| v05_qunut (short) | borrowed voice, posted 9 min before salawat33 | 2 | 18.5 s / 28 s |
+
+1. **Borrowed voices get almost no reach** (2-41), our own audio got the most (224). Instagram's
+   originality rule (April 2026) stops recommending re-used content to non-followers, and the
+   audio matches the original viral reels. Next reels need **original audio**: the user's own
+   recorded voice (best), or our music + on-screen text like the salawat reel.
+2. **Never post two reels close together:** v05 (23:37) and v06 (23:46) went out 9 min apart;
+   one got 224 accounts, the other 2.
+3. **Exact reposts get nothing:** mohammedelheddad reposted his 982k reel the next morning and
+   the repost got 16 views. Delete the old version when a reel is reposted.
+
+What mohammedelheddad (25.6k followers; hits 2.1M / 1.4M / 982k / 482k, most other reels
+1k-12k) does: one strong visual metaphor per reel (a scale weighing "leaving prayer", a man
+carrying a net of burdens), Arabic + English line on screen, one-line caption, emotional
+problem -> relief topics, numbered promises ("4 صفات… من كانت فيه حُرِّم على النار"). His hits are
+43-67 s and posted 20:00-02:00, so length and time are not what makes them work: the idea is.
+
 ## Growth playbook: what gets reels shown (researched 30/11/2026)
 
 What Instagram ranks reels on (Mosseri, via Buffer / SocialPilot / Metricool):
