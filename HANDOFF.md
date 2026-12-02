@@ -140,7 +140,36 @@ packaging mattered more than the audio. Keep the "N things that protect you" typ
 - **No AI voice for now.** The user rejected TTS on 29/11; Mosseri's year-end memo says 2026 favors
   real, human content over AI-generated; and Gemini TTS needs a key only the user can create. If the
   user adds GEMINI_API_KEY to .env, test one sample for them first.
-- A render can fail with "remotion-audio-mixing .wav: No such file". Delete %TEMP%emotion-* and rerun.
+- A render can fail with "remotion-audio-mixing .wav: No such file". Delete %TEMP%
+emotion-* and rerun.
+
+## Analysis 02/12/2026 09:00 (API insights; `reels_skip_rate` = % who swipe away in the first 3 s)
+
+| Reel | Format | Views | Reach | Shares | Saves | Avg watch | Skip rate |
+|---|---|---|---|---|---|---|---|
+| v03 repost ٣ أذكار تحفظك (01/12 13:36) | voice, daily protection list | 2,137 | 1,688 | 67 | 43 | 10.2 s | 64.8 % |
+| v07 ٤ صفات (01/12 18:28) | text, moral traits | 299 | 260 | 3 | 2 | 6.4 s | 69.6 % |
+| v06 salawat33 (30/11 23:42) | count-along | 259 | 228 | 0 | 0 | 5.2 s | 82.2 % |
+| v01 old (29/11) | story voice | 178 | 150 | 1 | 3 | 6.7 s | 63 % |
+
+Account since 29/11: reach 2,341, of which 4 were followers (99.8 % non-followers); 22 profile visits; 7 followers.
+
+- **Good:** Instagram already shows us to strangers. Practical "say this daily and be protected/rewarded"
+  lists get shared and saved (v03: 4 % of reach shared). Designed covers + safe layout work.
+- **Bad:** 58-82 % skip in the first 3 s (business average ~60-65 %); text reels hold ~6 s; moral or
+  descriptive topics don't get shared; almost nobody visits the profile (0.9 %) or follows; 0 comments
+  despite "write it in the comments" asks; the 07:30 post was missed because the laptop's battery died
+  at 03:01 (Kernel-Power 524, critical battery shutdown) and a powered-off PC can't wake.
+- **Changed 02/12:** opening motion from frame 0 (scene snap-in centred on the head, title punch-in),
+  less text in the first 3 s (no pill in the video, no header title under a hook, no English line on the
+  first caption), a low sound hit at frame 0 with no music fade-in, a follow line in every caption,
+  GRACE_MIN 180 (a late boot still posts) and MIN_GAP_MIN 150 (a late post waits instead of landing next
+  to another). All 9 queued text reels were re-rendered.
+- **Rules from now on:** pick practical daily-use topics (protection, reward, sleep, prayer, distress)
+  over descriptive ones; number + benefit + "you" in the hook; compare each new reel's skip rate with
+  our median (~65 %) and its shares per reach with v03's 4 %.
+- **Only the user can:** keep the charger plugged in at night; update the bio (it still says
+  "قصة قصيرة كل يوم"); pin the v03 repost to the top of the profile.
 
 ## Why our views are low (data, 01/12/2026 13:50)
 

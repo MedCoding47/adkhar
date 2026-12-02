@@ -31,7 +31,8 @@ LOCK_P = ROOT / "content" / ".autopost.lock"
 CFG = json.loads((ROOT / "content" / "config.json").read_text("utf-8"))
 API = "https://graph.facebook.com/v23.0"
 
-GRACE_MIN = 90       # a slot missed by more than this (computer off/asleep) is skipped
+GRACE_MIN = 180      # a slot missed by more than this (computer off/asleep) is skipped
+MIN_GAP_MIN = 150    # never post within this long of the last post (two reels 9 min apart: one got 2 views)
 MAX_SEC = 45         # 30/11: Instagram's API uploader refused every reel over ~45-50 s (45 s ok, 52 s refused)
 MAKE_AHEAD_MIN = 120  # start making a reel this long before a slot when the folder is empty
 
@@ -367,6 +368,11 @@ def tick():
                 return
         slot = due_slot(now, state)
         q = queue()
+        last = max((datetime.datetime.fromisoformat(p["at"]) for p in state["posts"]), default=None)
+        if slot and last and now - last < datetime.timedelta(minutes=MIN_GAP_MIN):
+            # wait (the slot stays open for GRACE_MIN), so a late post never lands right next to another
+            log(f"slot {slot}: waiting, the last post was only {int((now - last).total_seconds() // 60)} min ago")
+            return
         if slot:
             if not q and CFG.get("auto_make"):
                 made = make_reel(state)

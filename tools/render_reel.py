@@ -33,7 +33,7 @@ else:
 
 c = covers.get(stem)
 if c:
-    props["hook"] = {k: c[k] for k in ("pill", "title", "hl", "size") if k in c}
+    props["hook"] = {k: c[k] for k in ("title", "hl", "size") if k in c}  # no pill in the video: less text in the first 3 s
     props["hook"].update({k: c[f"hook{k.title()}"] for k in ("top", "scale") if f"hook{k.title()}" in c})  # per-reel opening position
 else:
     print(f"warning: {stem} has no entry in content/covers.json, so no cover title at the start")

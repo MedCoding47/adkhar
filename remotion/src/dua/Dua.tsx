@@ -33,14 +33,18 @@ const Scene: React.FC<{ seg: Seg; dur: number; idx: number; hold?: number }> = (
   const clip = tr === "iris" ? `circle(${q * 120}% at 50% 48%)` : tr === "wipe" ? `inset(0 0 0 ${(1 - q) * 100}%)` : tr === "rise" ? `inset(${(1 - q) * 100}% 0 0 0)` : undefined;
   // slow camera: push in + drift, direction alternates per scene
   const k = t / Math.max(dur, 0.1);
+  // opening move (frame 0 is already in motion), centred on the man's head so it never pushes him into the title
+  const snap = idx === 0 ? interpolate(t, [0, 0.7], [1.1, 1], { ...cl, easing: EASE }) : 1;
   const sc = 1.04 + 0.07 * k;
   const dx = (idx % 2 ? -1 : 1) * 18 * k;
   return (
     <AbsoluteFill style={{ opacity: o, clipPath: clip, transform: `translate(${dx}px, ${-LIFT}px) scale(${sc})`, transformOrigin: "50% 62%" }}>
+      <AbsoluteFill style={{ transform: `scale(${snap})`, transformOrigin: "50% 41%" }}>
       <svg width="100%" height="100%" viewBox="0 0 1080 1920">
         <Comp t={t} d={dur} u={`s${idx}`} pose={seg.pose} />
         {seg.prop && <PropLayer name={seg.prop} t={t - Math.max(seg.propAt ?? 0.15, hold)} dur={dur - Math.max(seg.propAt ?? 0.15, hold)} u={`p${idx}`} fps={fps} y={800} />}
       </svg>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
@@ -154,8 +158,8 @@ export const Dua: React.FC<DuaProps> = (p) => {
         <div style={{ display: "flex", gap: 6 }}>
           {duaSegs.map((_, i) => <div key={i} style={{ flex: 1, height: 5, borderRadius: 3, background: i < doneN ? "#F2C48A" : "rgba(242,235,221,0.18)" }} />)}
         </div>
-        <div style={{ fontFamily: F.ar, fontWeight: 700, fontSize: 54, color: C.text, marginTop: 38, textShadow: "0 3px 18px rgba(0,0,0,0.7)" }}>{p.title}</div>
-        <div style={{ fontFamily: F.ar, fontWeight: 600, fontSize: 30, color: "#F2C48A", marginTop: 12, textShadow: "0 2px 12px rgba(0,0,0,0.8)" }}>{p.source}</div>
+        {!p.hook && <div style={{ fontFamily: F.ar, fontWeight: 700, fontSize: 54, color: C.text, marginTop: 38, textShadow: "0 3px 18px rgba(0,0,0,0.7)" }}>{p.title}</div>}
+        <div style={{ fontFamily: F.ar, fontWeight: 600, fontSize: 30, color: "#F2C48A", marginTop: p.hook ? 22 : 12, textShadow: "0 2px 12px rgba(0,0,0,0.8)" }}>{p.source}</div>
       </div>
       <HookTitle t={t} end={hookEnd} hook={p.hook} back={back} />
       <div style={{ opacity: loopOut }}>{segs.map((s, i) => (t >= s.start - 0.3 && t < s.sceneEnd + 0.2 ? <Line key={i} seg={s} t={t} /> : null))}</div>

@@ -73,7 +73,8 @@ export const HookTitle: React.FC<{ t: number; end: number; hook?: Hook; top?: nu
   const ret = back !== undefined ? interpolate(t, [back, back + 0.45], [0, 1], cl) : 0;
   const out = Math.max(gone, ret);
   if (out <= 0) return null;
-  const breathe = ret > 0 ? 1 : 1 + 0.025 * Math.min(1, t / end);
+  const punch = ret > 0 ? 1 : interpolate(t, [0, 0.35], [1.1, 1], cl);
+  const breathe = ret > 0 ? 1 : (1 + 0.025 * Math.min(1, t / end)) * punch;
   return (
     <div style={{ position: "absolute", top: hook.top ?? top, left: 90, right: 150, direction: "rtl", textAlign: "center", opacity: out, transform: `translateY(${(1 - out) * -40}px) scale(${breathe})` }}>
       {hook.pill && (

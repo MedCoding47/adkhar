@@ -34,6 +34,8 @@ def read_time(line):
 
 segs, t = [], LEAD
 for i, l in enumerate(S["lines"]):
+    if i == 0 and l.get("kind", "cap") == "cap":
+        l = {k: v for k, v in l.items() if k != "en"}  # less text in the first 3 s (skip rate)
     d = l.get("dur") or read_time(l)
     toks = l["text"].split()
     span = d * 0.6  # words light up over the first 60% of the line, then it holds for reading
@@ -60,14 +62,17 @@ fade_out = 0.8 if loop else 2.2
 bed = ROOT / "assets" / "music" / S.get("music", "bed_1.wav")
 starts = [s["start"] for s in segs]
 chime = "aevalsrc='(0.16*sin(2*PI*880*t)+0.08*sin(2*PI*1320*t)+0.05*sin(2*PI*1760*t))*exp(-5*t)':s=48000:d=1.6"
-inputs = ["-i", str(bed)] + sum([["-f", "lavfi", "-i", chime] for _ in starts], [])
-fc = (f"[0:a]aloop=loop=-1:size=2e9,atrim=0:{dur},volume=0.7,afade=t=in:d=0.6,afade=t=out:st={dur - fade_out}:d={fade_out},"
+# soft low hit at frame 0: the reel starts with sound, not a fade-in (02/12: 58-82 % skipped in the first 3 s)
+hit = "aevalsrc='(0.55*sin(2*PI*(55+70*exp(-7*t))*t)+0.12*sin(2*PI*1320*t)*exp(-3*t))*exp(-3.2*t)':s=48000:d=1.8"
+inputs = ["-i", str(bed)] + sum([["-f", "lavfi", "-i", chime] for _ in starts], []) + ["-f", "lavfi", "-i", hit]
+fc = (f"[0:a]aloop=loop=-1:size=2e9,atrim=0:{dur},volume=0.7,afade=t=in:d=0.05,afade=t=out:st={dur - fade_out}:d={fade_out},"
       f"aformat=sample_rates=48000:channel_layouts=stereo[m];")
 for k, st in enumerate(starts):
     ms = int(st * 1000)
     fc += f"[{k + 1}:a]adelay={ms}|{ms},aformat=sample_rates=48000:channel_layouts=stereo[c{k}];"
-fc += "[m]" + "".join(f"[c{k}]" for k in range(len(starts))) + \
-      f"amix=inputs={len(starts) + 1}:normalize=0,atrim=0:{dur},loudnorm=I=-15:TP=-1.5:LRA=9[a]"
+fc += f"[{len(starts) + 1}:a]aformat=sample_rates=48000:channel_layouts=stereo[hit];"
+fc += "[m]" + "".join(f"[c{k}]" for k in range(len(starts))) + "[hit]" + \
+      f"amix=inputs={len(starts) + 2}:normalize=0,atrim=0:{dur},loudnorm=I=-15:TP=-1.5:LRA=9[a]"
 subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[a]", "-ar", "48000",
                 str(out / "audio.wav")], check=True)
 
