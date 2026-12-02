@@ -131,8 +131,11 @@ def cover_url(video: pathlib.Path):
     try:
         with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=20) as r:
             return url if r.status == 200 and r.headers.get("Content-Type", "").startswith("image/") else None
-    except Exception:
-        return None
+    except urllib.error.HTTPError:
+        return None  # not pushed yet: fall back to a frame
+    except Exception as e:
+        # no internet: don't post without the designed cover, keep the reel queued and retry
+        raise RuntimeError(f"NETWORK [cover check]: {e}") from None
 
 
 def audio_name(video: pathlib.Path):
