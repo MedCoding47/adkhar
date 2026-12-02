@@ -1,0 +1,64 @@
+{
+ "id": "v17_ghufran",
+ "title": "ولا أبالي",
+ "source": "حديث قدسي · رواه الترمذي وصححه الألباني",
+ "voice": true,
+ "tts_voice": "Iapetus",
+ "music": "bed_2.wav",
+ "music_vol": 0.2,
+ "lines": [
+  {
+   "kind": "cap",
+   "text": "تظنّ أن ذنوبك كثيرة… وأن الباب أُغلق؟",
+   "en": "You think your sins are too many… that the door is closed?",
+   "scene": "rain",
+   "pose": "sit",
+   "say": "تَظُنُّ أنَّ ذُنوبَكَ كثيرة… وأنَّ البابَ أُغلِق؟"
+  },
+  {
+   "kind": "cap",
+   "text": "اسمع ما قاله الله تعالى في الحديث القدسي",
+   "en": "Listen to what Allah said in the hadith qudsi",
+   "scene": "night_sky",
+   "pose": "lookup",
+   "tr": "wipe",
+   "say": "اسمَعْ ما قالَهُ اللهُ تعالى في الحديثِ القُدسيّ"
+  },
+  {
+   "kind": "dua",
+   "text": "يا ابن آدم، إنك ما دعوتني ورجوتني، غفرت لك على ما كان فيك ولا أبالي",
+   "en": "O son of Adam, as long as you call on Me and hope in Me, I forgive you whatever you did, and I do not mind",
+   "scene": "mosque_in",
+   "pose": "kneel",
+   "tr": "iris",
+   "prop": "lamp",
+   "hl": [
+    "غفرت"
+   ],
+   "say": "يا ابنَ آدم، إنَّكَ ما دَعَوتَني ورَجَوتَني، غَفَرتُ لكَ على ما كانَ فيكَ ولا أُبالي"
+  },
+  {
+   "kind": "dua",
+   "text": "يا ابن آدم، لو بلغت ذنوبك عنان السماء ثم استغفرتني، غفرت لك ولا أبالي",
+   "en": "O son of Adam, if your sins reached the clouds of the sky and then you asked My forgiveness, I would forgive you",
+   "scene": "night_sky",
+   "pose": "dua",
+   "tr": "rise",
+   "prop": "star",
+   "hl": [
+    "استغفرتني",
+    "غفرت"
+   ],
+   "say": "يا ابنَ آدم، لو بَلَغَت ذُنوبُكَ عَنانَ السَّماء، ثُمَّ استَغفَرتَني، غَفَرتُ لكَ ولا أُبالي"
+  },
+  {
+   "kind": "cap",
+   "text": "ارفع يديك الآن… وقل: أستغفر الله 🤍",
+   "en": "Raise your hands now… and say: Astaghfirullah",
+   "scene": "rain",
+   "pose": "sit",
+   "tr": "fade",
+   "say": "اِرفَعْ يَدَيكَ الآن… وقُلْ: أستغفِرُ الله"
+  }
+ ]
+}

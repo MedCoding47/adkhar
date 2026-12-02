@@ -263,5 +263,22 @@
   "size": 150,
   "hookTop": 235,
   "hookScale": 0.68
+ },
+ "v17_ghufran": {
+  "scene": "night_sky",
+  "pose": "dua",
+  "zoom": 1.04,
+  "pill": "حديث قدسي",
+  "title": [
+   "لو بلغت ذنوبك",
+   "عنان السماء"
+  ],
+  "hl": [
+   "ذنوبك"
+  ],
+  "sub": "ثم استغفرتني… غفرت لك ولا أبالي",
+  "size": 140,
+  "hookTop": 235,
+  "hookScale": 0.66
  }
 }
