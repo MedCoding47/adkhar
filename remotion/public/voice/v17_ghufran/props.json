@@ -2,7 +2,7 @@
  "id": "v17_ghufran",
  "title": "ولا أبالي",
  "audio": "voice/v17_ghufran/audio.wav",
- "durationSec": 34.179,
+ "durationSec": 34.18,
  "source": "حديث قدسي · رواه الترمذي وصححه الألباني",
  "handle": "@light.in.dunya",
  "segments": [
@@ -288,7 +288,7 @@
   {
    "kind": "cap",
    "start": 28.147,
-   "end": 32.979,
+   "end": 32.98,
    "text": "ارفع يديك الآن… وقل: أستغفر الله 🤍",
    "scene": "rain",
    "pose": "sit",
@@ -329,12 +329,12 @@
      "w": "🤍"
     }
    ],
-   "sceneEnd": 34.179,
+   "sceneEnd": 34.18,
    "tr": "fade",
    "en": "Raise your hands now… and say: Astaghfirullah"
   }
  ],
- "speechEnd": 33.179,
+ "speechEnd": 33.18,
  "cta": false,
  "loop": true
 }

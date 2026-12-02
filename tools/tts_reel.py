@@ -73,7 +73,7 @@ def tts(text, take):
         pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
         # trim silence at both ends, 48 kHz
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "-",
-                        "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse",
+                        "-af", "highpass=f=70,silenceremove=start_periods=1:start_threshold=-38dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-38dB:start_silence=0.03,areverse,afade=t=in:d=0.03,areverse,afade=t=in:d=0.12,areverse",
                         "-ar", str(SR), str(wav)], input=pcm, check=True)
     return wav
 
@@ -88,6 +88,18 @@ def heard(wav):
         _model = whisper.load_model("small")
     r = _model.transcribe(str(wav), language="ar", word_timestamps=True, fp16=False)
     return [dict(w=w["word"].strip(), s=w["start"], e=w["end"]) for sg in r["segments"] for w in sg.get("words", [])]
+
+
+CLEAN = ("highpass=f=70,silenceremove=start_periods=1:start_threshold=-38dB:start_silence=0.03,areverse,"
+         "silenceremove=start_periods=1:start_threshold=-38dB:start_silence=0.03,areverse,afade=t=in:d=0.03,areverse,afade=t=in:d=0.12,areverse")
+
+
+def clean(wav):
+    """Edges of each sentence: drop breaths/noise and fade 30 ms in / 120 ms out, so no clip clicks (user, 02/12)."""
+    c = wav.with_suffix(".clean.wav")
+    if not c.exists():
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", CLEAN, str(c)], check=True)
+    return c
 
 
 def length(wav):
@@ -113,6 +125,7 @@ for i, l in enumerate(S["lines"]):
     if l.get("kind") == "dua" and sc < PASS["dua"]:
         (out / "quality.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), "utf-8")
         sys.exit(f"line {i} (hadith) pronounced below {PASS['dua']}: not built")
+    wav = clean(wav)
     clips.append((wav, ws, length(wav)))
 
 # timeline: LEAD, clip, GAP, clip, ... ; the scene of a line lasts until the next line starts
@@ -141,7 +154,7 @@ if dur > 45:
 
 # audio: voice + our soft music low underneath + a soft hit at frame 0
 bed = ROOT / "assets" / "music" / S.get("music", "bed_2.wav")
-hit = "aevalsrc='(0.45*sin(2*PI*(55+70*exp(-7*t))*t))*exp(-3.2*t)':s=48000:d=1.6"
+hit = "anullsrc=r=48000:cl=stereo:d=0.1"  # no hit: the user heard it at every loop restart (02/12)
 inputs = ["-i", str(bed), "-f", "lavfi", "-i", hit] + sum([["-i", str(c[0])] for c in clips], [])
 fc = (f"[0:a]aloop=loop=-1:size=2e9,atrim=0:{dur},volume={S.get('music_vol', 0.22)},afade=t=in:d=0.05,afade=t=out:st={dur - 0.8}:d=0.8,"
       f"aformat=sample_rates={SR}:channel_layouts=stereo[m];[1:a]aformat=sample_rates={SR}:channel_layouts=stereo[h];")
