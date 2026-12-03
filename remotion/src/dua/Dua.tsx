@@ -11,8 +11,8 @@ import { SCENES } from "./Scenes";
 const amiri = loadAmiri("normal", { weights: ["400", "700"], subsets: ["arabic"] });
 type W = { w: string; s: number; e: number };
 type Seg = { kind: "cap" | "dua"; start: number; end: number; sceneEnd: number; text: string; scene: string; pose: Pose; words: W[];
-  prop?: string; propAt?: number; tr?: "fade" | "iris" | "wipe" | "rise"; hl?: string[]; en?: string };
-export type DuaProps = { id: string; title: string; audio: string; durationSec: number; source: string; handle: string; segments: Seg[]; speechEnd?: number; cta?: boolean; hook?: Hook; hookEnd?: number; loop?: boolean };
+  prop?: string; propAt?: number; tr?: "fade" | "iris" | "wipe" | "rise"; hl?: string[]; en?: string; chap?: string; tag?: string };
+export type DuaProps = { id: string; title: string; audio: string; durationSec: number; source: string; handle: string; segments: Seg[]; speechEnd?: number; cta?: boolean; hook?: Hook; hookEnd?: number; loop?: boolean; style?: "story"; band?: string };
 
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = { ...cl, easing: EASE };
@@ -21,7 +21,7 @@ const XF = 0.45; // crossfade seconds
 // ~140 px (like/comment/share). The scene is lifted so the text sits above the bottom band.
 export const LIFT = 250;
 
-const Scene: React.FC<{ seg: Seg; dur: number; idx: number; hold?: number }> = ({ seg, dur, idx, hold = 0 }) => {
+const Scene: React.FC<{ seg: Seg; dur: number; idx: number; hold?: number; lift?: number }> = ({ seg, dur, idx, hold = 0, lift = LIFT }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = f / fps;
@@ -38,7 +38,7 @@ const Scene: React.FC<{ seg: Seg; dur: number; idx: number; hold?: number }> = (
   const sc = 1.04 + 0.07 * k;
   const dx = (idx % 2 ? -1 : 1) * 18 * k;
   return (
-    <AbsoluteFill style={{ opacity: o, clipPath: clip, transform: `translate(${dx}px, ${-LIFT}px) scale(${sc})`, transformOrigin: "50% 62%" }}>
+    <AbsoluteFill style={{ opacity: o, clipPath: clip, transform: `translate(${dx}px, ${-lift}px) scale(${sc})`, transformOrigin: "50% 62%" }}>
       <AbsoluteFill style={{ transform: `scale(${snap})`, transformOrigin: "50% 41%" }}>
       <svg width="100%" height="100%" viewBox="0 0 1080 1920">
         <Comp t={t} d={dur} u={`s${idx}`} pose={seg.pose} />
@@ -87,6 +87,53 @@ const Line: React.FC<{ seg: Seg; t: number }> = ({ seg, t }) => {
     </div>
   );
 };
+
+// "story" look (after a reel the user sent on 03/12): small chapter label, a cream speech card with
+// the line (narrator tag, one word in red, English under it) and a cream title band under the scene.
+const INK = "#2A211B", RED = "#B8432A", CREAMC = "#F4ECDC";
+const StoryCard: React.FC<{ seg: Seg; t: number; first: boolean }> = ({ seg, t, first }) => {
+  const { fps } = useVideoConfig();
+  const toks = seg.text.split(/\s+/).filter(Boolean);
+  const n = toks.length, ws = seg.words, dua = seg.kind === "dua";
+  const inO = first ? 1 : interpolate(t, [seg.start - 0.12, seg.start + 0.12], [0, 1], cl);
+  const o = inO * interpolate(t, [seg.sceneEnd - 0.3, seg.sceneEnd - 0.08], [1, 0], cl);
+  // frame 0 is already moving: the first card settles from 1.06, the others pop in
+  const pop = first ? interpolate(t, [0, 0.6], [1.06, 1], ease) : 0.9 + 0.1 * spring({ frame: Math.max(0, (t - seg.start + 0.12) * fps), fps, config: { damping: 12, stiffness: 170, mass: 0.6 } });
+  const size = n <= 4 ? 70 : n <= 7 ? 62 : n <= 10 ? 54 : 48;
+  return (
+    <div style={{ position: "absolute", top: 250, left: 80, right: 80, display: "flex", flexDirection: "column", alignItems: "center", direction: "rtl", opacity: o }}>
+      {seg.chap && (
+        <div style={{ display: "flex", alignItems: "center", gap: 18, fontFamily: F.ar, fontWeight: 700, fontSize: 34, color: "#EADFC6", textShadow: "0 2px 10px rgba(0,0,0,0.6)" }}>
+          <div style={{ width: 70, height: 2, background: "rgba(234,223,198,0.6)" }} />◆<span>{seg.chap}</span>◆<div style={{ width: 70, height: 2, background: "rgba(234,223,198,0.6)" }} />
+        </div>
+      )}
+      <div style={{ marginTop: 26, transform: `scale(${pop})`, transformOrigin: "50% 100%", position: "relative", background: CREAMC, borderRadius: 26, padding: "26px 44px 30px", maxWidth: 900, boxShadow: "0 18px 50px rgba(0,0,0,0.45)", textAlign: "center" }}>
+        {(seg.tag ?? (dua ? "الحديث" : "")) && <div style={{ fontFamily: F.ar, fontWeight: 600, fontSize: 24, color: "#9A7B4F", marginBottom: 4 }}>{seg.tag ?? "الحديث"}</div>}
+        <div style={{ fontFamily: dua ? amiri.fontFamily : F.ar, fontWeight: dua ? 700 : 800, fontSize: size, lineHeight: dua ? 1.75 : 1.45, color: INK, textWrap: "balance" } as React.CSSProperties}>
+          {toks.map((w, i) => {
+            const at = ws.length ? ws[Math.min(ws.length - 1, Math.floor((i * ws.length) / n))].s : seg.start + (i / n) * (seg.end - seg.start);
+            const hot = (seg.hl ?? []).some((h) => w.includes(h));
+            const on = first || t >= at;
+            const pk = hot ? interpolate(t, [at, at + 0.18, at + 0.45], [1, 1.12, 1], cl) : 1;
+            return <span key={i} style={{ display: "inline-block", marginInline: "0.12em", transform: `scale(${pk})`, color: hot && on ? RED : INK, opacity: on ? 1 : 0.42 }}>{w}</span>;
+          })}
+        </div>
+        {seg.en && <div style={{ direction: "ltr", fontFamily: F.ar, fontWeight: 500, fontSize: 27, lineHeight: 1.35, color: "#6E6256", marginTop: 8, opacity: interpolate(t, [seg.start + 0.3, seg.start + 0.7], [0, 1], cl) }}>{seg.en}</div>}
+        <svg width={44} height={24} viewBox="0 0 44 24" style={{ position: "absolute", bottom: -22, left: "50%", marginLeft: -22 }}><path d="M 0 0 H 44 L 22 24 Z" fill={CREAMC} /></svg>
+      </div>
+    </div>
+  );
+};
+
+const Band: React.FC<{ title: string; source: string; handle: string }> = ({ title, source, handle }) => (
+  <div style={{ position: "absolute", top: 1330, left: 0, right: 0, height: 118, background: "rgba(239,229,207,0.96)", borderTop: "3px solid #C9B48E", borderBottom: "3px solid #C9B48E", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 70px", direction: "rtl", boxShadow: "0 -8px 30px rgba(0,0,0,0.3)" }}>
+    <div style={{ fontFamily: amiri.fontFamily, fontWeight: 700, fontSize: 50, color: "#3B2A1E" }}>{title}</div>
+    <div style={{ textAlign: "left", fontFamily: F.ar }}>
+      <div style={{ fontWeight: 600, fontSize: 25, color: "#6B5A48" }}>{source}</div>
+      <div style={{ fontWeight: 500, fontSize: 22, color: "#8C7A66", direction: "ltr" }}>{handle}</div>
+    </div>
+  </div>
+);
 
 // end card: our handle + follow / like / save / share icons popping in one after another
 const ICONS: [string, string][] = [
@@ -137,6 +184,7 @@ export const Dua: React.FC<DuaProps> = (p) => {
   const endIn = interpolate(t, [last.start + 0.5, last.start + 1.2], [0, 1], ease);
   const duaSegs = segs.filter((s) => s.kind === "dua");
   const doneN = duaSegs.filter((s) => t >= s.start).length;
+  const story = p.style === "story";
 
   return (
     <AbsoluteFill style={{ background: "#0B0907" }}>
@@ -145,10 +193,20 @@ export const Dua: React.FC<DuaProps> = (p) => {
         const dur = s.sceneEnd - st;
         return (
           <Sequence key={i} from={Math.round(st * fps)} durationInFrames={Math.max(1, Math.round((dur + XF) * fps))} layout="none">
-            <Scene seg={s} dur={dur} idx={i} hold={p.hook ? Math.max(0, (p.hookEnd ?? 1.8) + 0.3 - st) : 0} />
+            <Scene seg={s} dur={dur} idx={i} hold={p.hook ? Math.max(0, (p.hookEnd ?? 1.8) + 0.3 - st) : 0} lift={story ? 120 : LIFT} />
           </Sequence>
         );
       })}
+      {story ? (
+        <>
+          <AbsoluteFill style={{ background: "radial-gradient(120% 75% at 50% 52%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.45) 100%)" }} />
+          <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 22%)" }} />
+          <Grain />
+          <Band title={p.band ?? p.title} source={p.source} handle={p.handle} />
+          {segs.map((s, i) => ((i === 0 || t >= s.start - 0.3) && t < s.sceneEnd + 0.05 ? <StoryCard key={i} seg={s} t={t} first={i === 0} /> : null))}
+          <Audio src={staticFile(p.audio)} />
+        </>
+      ) : (<>
       {/* grade: vignette + bottom/top shade for text */}
       <AbsoluteFill style={{ background: "radial-gradient(120% 75% at 50% 48%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%)" }} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 57%, rgba(0,0,0,0.78) 73%, rgba(0,0,0,0.88) 100%)" }} />
@@ -167,6 +225,7 @@ export const Dua: React.FC<DuaProps> = (p) => {
       <div style={{ position: "absolute", top: 1770, width: "100%", textAlign: "center", opacity: p.cta ? 0 : endIn * loopOut, fontFamily: F.ar, fontWeight: 500, fontSize: 30, color: "rgba(242,235,221,0.7)" }}>{p.handle}</div>
       {!p.loop && <AbsoluteFill style={{ background: "#000", opacity: interpolate(t, [0, p.durationSec - 0.8, p.durationSec], [0, 0, 1], cl) }} />}
       <Audio src={staticFile(p.audio)} />
+      </>)}
     </AbsoluteFill>
   );
 };

@@ -32,7 +32,9 @@ else:
     sys.exit(f"no props for {stem}: run voice_reel.py first")
 
 c = covers.get(stem)
-if c:
+if c and props.get("style") == "story":
+    pass  # story look: the first speech card is the opening text, no big title
+elif c:
     props["hook"] = {k: c[k] for k in ("title", "hl", "size") if k in c}  # no pill in the video: less text in the first 3 s
     props["hook"].update({k: c[f"hook{k.title()}"] for k in ("top", "scale") if f"hook{k.title()}" in c})  # per-reel opening position
 else:

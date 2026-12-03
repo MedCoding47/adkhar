@@ -141,7 +141,7 @@ for i, (l, (wav, ws, d)) in enumerate(zip(S["lines"], clips)):
                scene=l.get("scene", "light"), pose=l.get("pose", "stand"), words=words, sceneEnd=round(t + d + hold + GAP, 3))
     if i == 0 and seg["kind"] == "cap":
         l = {k: v for k, v in l.items() if k != "en"}  # less text in the first 3 s
-    for k in ("prop", "propAt", "tr", "hl", "en"):
+    for k in ("prop", "propAt", "tr", "hl", "en", "chap", "tag"):
         if k in l:
             seg[k] = l[k]
     segs.append(seg)
@@ -166,7 +166,8 @@ fc += f"[m][h][vo]amix=inputs=3:normalize=0,atrim=0:{dur},loudnorm=I=-15:TP=-1.5
 subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fc, "-map", "[a]", "-ar", str(SR), str(out / "audio.wav")], check=True)
 
 props = dict(id=S["id"], title=S["title"], audio=f"voice/{S['id']}/audio.wav", durationSec=dur, source=S["source"],
-             handle=CFG["handle"], segments=segs, speechEnd=round(speech, 3), cta=False, loop=True)
+             handle=CFG["handle"], segments=segs, speechEnd=round(speech, 3), cta=False, loop=True,
+             **{k: S[k] for k in ("style", "band") if k in S})
 (out / "props.json").write_text(json.dumps(props, ensure_ascii=False, indent=1), "utf-8")
 (out / "quality.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), "utf-8")
 print(f"{S['id']}: {dur:.1f}s, {len(segs)} lines, voice {VOICE} -> {out / 'props.json'}")

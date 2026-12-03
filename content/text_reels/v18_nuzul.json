@@ -1,0 +1,98 @@
+{
+ "id": "v18_nuzul",
+ "title": "نداء آخر الليل",
+ "source": "رواه البخاري ومسلم",
+ "voice": true,
+ "style": "story",
+ "band": "نداء آخر الليل",
+ "tts_voice": "Iapetus",
+ "music": "bed_2.wav",
+ "music_vol": 0.2,
+ "lines": [
+  {
+   "kind": "cap",
+   "chap": "كل ليلة",
+   "text": "كل ليلة… نداءٌ من الله، وأنت نائم",
+   "en": "Every night… a call from Allah, while you sleep",
+   "scene": "room",
+   "pose": "sit",
+   "hl": [
+    "نداءٌ"
+   ],
+   "say": "كُلَّ ليلة… نِداءٌ مِنَ الله، وأنتَ نائِم"
+  },
+  {
+   "kind": "cap",
+   "chap": "الحديث",
+   "text": "قال رسول الله ﷺ:",
+   "en": "The Messenger of Allah ﷺ said:",
+   "scene": "night_sky",
+   "pose": "stand",
+   "say": "قالَ رَسولُ اللهِ صلّى اللهُ عليهِ وسلَّم"
+  },
+  {
+   "kind": "dua",
+   "chap": "النزول",
+   "tag": "رواه البخاري",
+   "text": "يَنزِلُ ربُّنا تبارك وتعالى كلَّ ليلةٍ إلى السماء الدنيا",
+   "en": "Our Lord descends every night to the lowest heaven",
+   "scene": "night_sky",
+   "pose": "lookup",
+   "tr": "rise",
+   "hl": [
+    "يَنزِلُ"
+   ],
+   "say": "يَنزِلُ رَبُّنا تَبارَكَ وتَعالى كُلَّ لَيلَةٍ إلى السَّماءِ الدُّنيا"
+  },
+  {
+   "kind": "dua",
+   "chap": "ثلث الليل",
+   "tag": "رواه البخاري",
+   "text": "حين يبقى ثلثُ الليل الآخِر",
+   "en": "when the last third of the night remains",
+   "scene": "room",
+   "pose": "stand",
+   "hl": [
+    "ثلثُ"
+   ],
+   "say": "حِينَ يَبقى ثُلُثُ اللَّيلِ الآخِر"
+  },
+  {
+   "kind": "dua",
+   "chap": "النداء",
+   "tag": "رواه البخاري",
+   "text": "يقول: من يدعوني فأستجيبَ له؟",
+   "en": "He says: “Who calls upon Me, that I may answer him?”",
+   "scene": "room",
+   "pose": "dua",
+   "tr": "iris",
+   "hl": [
+    "فأستجيبَ"
+   ],
+   "say": "يَقول: مَن يَدعوني فأستَجيبَ لَه؟"
+  },
+  {
+   "kind": "dua",
+   "chap": "النداء",
+   "tag": "رواه البخاري",
+   "text": "من يسألني فأُعطيَه؟ من يستغفرني فأغفرَ له؟",
+   "en": "“Who asks of Me, that I may give him? Who seeks My forgiveness, that I may forgive him?”",
+   "scene": "mosque_in",
+   "pose": "kneel",
+   "hl": [
+    "فأُعطيَه؟",
+    "فأغفرَ"
+   ],
+   "say": "مَن يَسألُني فأُعطِيَه؟ مَن يَستَغفِرُني فأغفِرَ لَه؟"
+  },
+  {
+   "kind": "cap",
+   "chap": "الليلة",
+   "text": "الليلة… قم ولو بركعتين، وقل: يا رب",
+   "en": "Tonight… rise, even for two rak'ahs, and say: O my Lord",
+   "scene": "room",
+   "pose": "sit",
+   "say": "اللَّيلة… قُمْ ولو بِرَكعَتَين، وقُلْ: يا رَبّ"
+  }
+ ]
+}
