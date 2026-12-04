@@ -93,7 +93,7 @@ const Line: React.FC<{ seg: Seg; t: number }> = ({ seg, t }) => {
 const INK = "#2A211B", RED = "#B8432A", CREAMC = "#F4ECDC";
 const StoryCard: React.FC<{ seg: Seg; t: number; first: boolean }> = ({ seg, t, first }) => {
   const { fps } = useVideoConfig();
-  const toks = seg.text.split(/\s+/).filter(Boolean);
+  const toks = seg.text.split(/[ \t\n]+/).filter(Boolean); // a no-break space keeps "٣ أعمال" together
   const n = toks.length, ws = seg.words, dua = seg.kind === "dua";
   const inO = first ? 1 : interpolate(t, [seg.start - 0.12, seg.start + 0.12], [0, 1], cl);
   const o = inO * interpolate(t, [seg.sceneEnd - 0.3, seg.sceneEnd - 0.08], [1, 0], cl);
@@ -103,7 +103,7 @@ const StoryCard: React.FC<{ seg: Seg; t: number; first: boolean }> = ({ seg, t, 
   return (
     <div style={{ position: "absolute", top: 250, left: 80, right: 80, display: "flex", flexDirection: "column", alignItems: "center", direction: "rtl", opacity: o }}>
       {seg.chap && (
-        <div style={{ display: "flex", alignItems: "center", gap: 18, fontFamily: F.ar, fontWeight: 700, fontSize: 34, color: "#EADFC6", textShadow: "0 2px 10px rgba(0,0,0,0.6)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 18, fontFamily: F.ar, fontWeight: 700, fontSize: 34, color: "#F4ECDC", textShadow: "0 2px 10px rgba(0,0,0,0.6)", background: "rgba(28,22,18,0.42)", borderRadius: 40, padding: "6px 26px" }}>
           <div style={{ width: 70, height: 2, background: "rgba(234,223,198,0.6)" }} />◆<span>{seg.chap}</span>◆<div style={{ width: 70, height: 2, background: "rgba(234,223,198,0.6)" }} />
         </div>
       )}

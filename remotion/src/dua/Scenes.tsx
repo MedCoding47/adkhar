@@ -476,8 +476,96 @@ const Group: React.FC<SP> = ({ t, d, u, pose }) => {
   );
 };
 
+// Friday (Jumuah) morning, after the user's request on 04/12: bright sky, a white mosque with a
+// green dome, and many people walking to it. close = nearer to the door.
+const DayMosque: React.FC<{ x: number; y: number; s?: number; t: number }> = ({ x, y, s = 1, t }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    {[-330, 330].map((mx) => (
+      <g key={mx}>
+        <rect x={mx - 24} y={-560} width={48} height={560} fill="#F6F1E6" />
+        <rect x={mx - 24} y={-560} width={14} height={560} fill="#E4DCCB" />
+        <rect x={mx - 36} y={-430} width={72} height={16} fill="#D9CDB4" />
+        <rect x={mx - 30} y={-610} width={60} height={50} fill="#F6F1E6" />
+        <path d={`M ${mx - 30} -610 C ${mx - 30} -660, ${mx + 30} -660, ${mx + 30} -610 Z`} fill="#2F8F6B" />
+        <path d={`M ${mx} -668 a 9 9 0 1 0 6 3 a 7 7 0 1 1 -6 -3`} fill="#E9B949" />
+        <rect x={mx - 7} y={-520} width={14} height={30} rx={7} fill="#2B5E57" />
+      </g>
+    ))}
+    <rect x={-260} y={-240} width={520} height={240} fill="#FAF6EE" />
+    <rect x={-260} y={-240} width={520} height={18} fill="#E7DCC6" />
+    <rect x={-120} y={-300} width={240} height={60} fill="#F3EDE1" />
+    <path d="M -175 -300 C -175 -480, 175 -480, 175 -300 Z" fill="#2F8F6B" />
+    <path d="M -175 -300 C -175 -480, 0 -470, 0 -455 C -60 -450, -140 -400, -150 -300 Z" fill="#46A882" opacity={0.6} />
+    <path d="M -5 -455 L 0 -500 L 5 -455 Z" fill="#E9B949" />
+    <path d="M 0 -520 a 13 13 0 1 0 9 4 a 10 10 0 1 1 -9 -4" fill="#E9B949" />
+    {[-190, -110, 110, 190].map((wx) => (
+      <path key={wx} d={`M ${wx - 22} -60 V -150 C ${wx - 22} -185, ${wx + 22} -185, ${wx + 22} -150 V -60 Z`} fill="#2B5E57" />
+    ))}
+    <path d="M -55 0 V -150 C -55 -215, 55 -215, 55 -150 V 0 Z" fill="#7A5232" />
+    <path d="M -42 0 V -148 C -42 -196, 42 -196, 42 -148 V 0 Z" fill="#FFD9A0" opacity={0.85 + 0.1 * Math.sin(t * 2)} />
+    <path d="M -260 -240 H 260" stroke="#2F8F6B" strokeWidth={6} />
+  </g>
+);
+
+const Cloud: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} fill="#FFFFFF" opacity={0.85}>
+    <ellipse cx={0} cy={0} rx={110} ry={34} /><circle cx={-40} cy={-20} r={42} /><circle cx={30} cy={-30} r={52} />
+  </g>
+);
+
+const CROWD = [
+  { x0: 120, y: 1196, s: 0.36, th: "#F3EEE4", sk: "#C68A5E", b: "#2B211C", ph: 0.2, v: 34 },
+  { x0: 990, y: 1200, s: 0.38, th: "#DCE7EE", sk: "#A9714A", b: "#1C1612", ph: 1.1, v: -36 },
+  { x0: 40, y: 1222, s: 0.45, th: "#E8DDC6", sk: "#D0A07A", b: "#6A5A50", ph: 0.7, v: 40 },
+  { x0: 1060, y: 1230, s: 0.47, th: "#F3EEE4", sk: "#B5784F", b: "#2B211C", ph: 1.6, v: -42 },
+  { x0: 230, y: 1256, s: 0.55, th: "#EDEFF2", sk: "#C9926A", b: null as string | null, ph: 0.4, v: 30 },
+  { x0: 880, y: 1262, s: 0.57, th: "#E2D6BE", sk: "#C68A5E", b: "#3A2C22", ph: 1.3, v: -30 },
+  { x0: -60, y: 1300, s: 0.66, th: "#F3EEE4", sk: "#A9714A", b: "#1C1612", ph: 0.9, v: 46 },
+  { x0: 1140, y: 1310, s: 0.68, th: "#D7E4DA", sk: "#D0A07A", b: "#2B211C", ph: 0.1, v: -48 },
+];
+
+const Jumua: React.FC<SP & { close?: boolean }> = ({ t, d, u, pose, close }) => {
+  const k = close ? 1.45 : 1;
+  return (
+    <g>
+      <Sky u={u} stops={[[0, "#7DB8E0"], [0.4, "#BFDDEE"], [0.58, "#F6E6CA"], [0.66, "#F7DDB2"], [1, "#E9D2AA"]]} />
+      <Glow u={u} k="sun" cx={230} cy={520} r={520} c="#FFF2C8" o={0.9} />
+      <circle cx={230} cy={520} r={70} fill="#FFFBEA" />
+      <Rays u={u} x={230} y={520} t={t} c="#FFF6D8" n={9} o={0.16} spread={80} />
+      <Cloud x={((t * 14 + 700) % 1400) - 160} y={430} s={1.1} />
+      <Cloud x={((t * 9 + 200) % 1400) - 160} y={610} s={0.7} />
+      {Array.from({ length: 6 }).map((_, i) => {
+        const bx = ((t * 70 + i * 160) % 1300) - 100, by = 560 + i * 26 + Math.sin(t * 4 + i) * 8;
+        return <path key={i} d={`M ${bx - 12} ${by} Q ${bx - 4} ${by - 9 - Math.sin(t * 9 + i) * 5} ${bx} ${by} Q ${bx + 4} ${by - 9 - Math.sin(t * 9 + i) * 5} ${bx + 12} ${by}`} stroke="#3B4A5A" strokeWidth={3} fill="none" />;
+      })}
+      <g transform={`translate(${540 - 540 * k} ${1180 - 1180 * k}) scale(${k})`}>
+        <Palm x={90} y={1190} s={0.95} c="#4F7F57" t={t} />
+        <Palm x={1000} y={1195} s={0.8} c="#5B8A60" t={t + 1} />
+        <DayMosque x={560} y={1185} s={0.95} t={t} />
+        <rect x={-400} y={1180} width={1880} height={800} fill="#EAD9B8" />
+        <path d="M 470 1185 L 650 1185 L 900 1920 L 220 1920 Z" fill="#DCC69C" />
+        {[1215, 1260, 1320, 1400].map((ly) => <path key={ly} d={`M -400 ${ly} H 1480`} stroke="#D6C094" strokeWidth={2} opacity={0.6} />)}
+        {CROWD.map((m, i) => {
+          // walk toward the door, then fade as they go in
+          const x = m.x0 + m.v * t;
+          const toDoor = Math.abs(x - 560);
+          const o = interpolate(toDoor, [20, 90], [0, 1], cl);
+          return o > 0.02 ? (
+            <g key={i} opacity={o}>
+              <Man uid={`${u}-c${i}`} x={x} y={m.y} s={m.s} pose="walk" t={t} phase={m.ph} thobe={m.th} skin={m.sk} beard={m.b} rimSide={m.v > 0 ? -1 : 1} rim="#FFF2C8" />
+            </g>
+          ) : null;
+        })}
+      </g>
+      <Dust t={t} n={18} c="#FFF6DC" box={[100, 500, 980, 1300]} />
+      <Man uid={`${u}-m`} x={pose === "walk" ? interpolate(t, [0, d], [380, 470], cl) : 420} y={G + 40} s={0.8} pose={pose} t={t} rimSide={-1} rim="#FFF2C8" />
+    </g>
+  );
+};
+
 export const SCENES: Record<string, React.FC<SP>> = {
   mosque_out: MosqueOut, night_sky: NightSky, dawn: Dawn, tree: TreeScene, room: Room, street: Street,
   table: Table, garden: Garden, family: Family, rain: RainScene, sea: Sea, light: Light, road: Road,
   storm: Storm, mosque_in: (p) => <MosqueIn {...p} />, mosque_in_wide: (p) => <MosqueIn {...p} wide />, group: Group,
+  jumua: Jumua, jumua_close: (p) => <Jumua {...p} close />,
 };

@@ -1,0 +1,27 @@
+{
+ "id": "v20_saa",
+ "title": "ساعة الجمعة",
+ "source": "رواه البخاري",
+ "voice": true,
+ "style": "story",
+ "band": "ساعة الإجابة",
+ "tts_voice": "Iapetus",
+ "music": "bed_2.wav",
+ "music_vol": 0.2,
+ "lines": [
+  {"kind": "cap", "chap": "يوم الجمعة", "text": "لا تدع شمس هذه الجمعة تغيب… بلا دعاء", "en": "Don't let this Friday's sun set… without a dua",
+   "scene": "jumua_close", "pose": "dua", "hl": ["دعاء"], "say": "لا تَدَعْ شَمسَ هذهِ الجُمُعَةِ تَغيب… بلا دُعاء"},
+  {"kind": "cap", "chap": "الحديث", "text": "ذكر النبي ﷺ يوم الجمعة فقال:", "en": "The Prophet ﷺ mentioned Friday and said:",
+   "scene": "jumua", "pose": "walk", "tr": "wipe", "say": "ذَكَرَ النبيُّ صلّى اللهُ عليهِ وسلَّم يَومَ الجُمُعَةِ فقال"},
+  {"kind": "dua", "chap": "ساعة الإجابة", "tag": "رواه البخاري", "text": "فيه ساعةٌ لا يوافقها عبدٌ مسلم وهو قائمٌ يصلي، يسأل الله تعالى شيئًا إلا أعطاه إياه",
+   "en": "In it is an hour: no Muslim servant stands in prayer asking Allah for something at that time, except that He gives it to him",
+   "scene": "mosque_in", "pose": "dua", "tr": "iris", "hl": ["ساعةٌ", "أعطاه"],
+   "say": "فيهِ ساعَةٌ لا يُوافِقُها عَبدٌ مُسلِم، وهوَ قائِمٌ يُصَلّي، يَسألُ اللهَ تَعالى شَيئًا، إلّا أعطاهُ إيّاه"},
+  {"kind": "cap", "chap": "ادعُ الآن", "text": "اللهم اجعل يوم الجمعة يوم خيرٍ لنا", "en": "O Allah, make Friday a day of goodness for us",
+   "scene": "jumua", "pose": "dua", "tr": "rise", "hl": ["خيرٍ"], "say": "اللّهُمَّ اجعَلْ يَومَ الجُمُعَةِ يَومَ خَيرٍ لَنا"},
+  {"kind": "cap", "chap": "ادعُ الآن", "text": "واغفر لنا ذنوبنا… واختمه لنا بالمغفرة", "en": "Forgive our sins… and seal it for us with forgiveness",
+   "scene": "jumua_close", "pose": "dua", "hl": ["بالمغفرة"], "say": "واغفِرْ لَنا ذُنوبَنا… واختِمْهُ لَنا بالمَغفِرَة"},
+  {"kind": "cap", "chap": "يوم الجمعة", "text": "قل: آمين… وأرسلها لمن تحب", "en": "Say: Ameen… and send it to someone you love",
+   "scene": "jumua_close", "pose": "dua", "say": "قُلْ: آمين… وأرسِلْها لِمَن تُحِبّ"}
+ ]
+}

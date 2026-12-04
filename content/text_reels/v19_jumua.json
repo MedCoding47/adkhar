@@ -1,0 +1,27 @@
+{
+ "id": "v19_jumua",
+ "title": "سنن يوم الجمعة",
+ "source": "رواه أبو داود وصححه الألباني",
+ "voice": true,
+ "style": "story",
+ "band": "يوم الجمعة",
+ "tts_voice": "Iapetus",
+ "music": "bed_2.wav",
+ "music_vol": 0.2,
+ "lines": [
+  {"kind": "cap", "chap": "جمعة مباركة", "text": "اليوم جمعة… ٣ أعمال لا تفوّتها", "en": "It's Friday… 3 deeds not to miss",
+   "scene": "jumua", "pose": "walk", "hl": ["جمعة…"], "say": "اليومَ جُمُعة… ثلاثةُ أعمالٍ لا تُفَوِّتْها"},
+  {"kind": "cap", "chap": "١ · التبكير", "text": "اغتسل، وتطيّب، وبكّر إلى المسجد", "en": "Take a bath, wear perfume, and go early to the mosque",
+   "scene": "jumua_close", "pose": "walk", "tr": "wipe", "hl": ["وبكّر"], "say": "اغتَسِلْ، وتَطَيَّبْ، وبَكِّرْ إلى المسجد"},
+  {"kind": "cap", "chap": "٢ · سورة الكهف", "text": "واقرأ سورة الكهف في يومك", "en": "And read Surat Al-Kahf today",
+   "scene": "mosque_in", "pose": "sit", "tr": "iris", "hl": ["الكهف"], "say": "واقرأْ سورةَ الكهفِ في يومِك"},
+  {"kind": "cap", "chap": "٣ · الصلاة على النبي ﷺ", "text": "وأكثِر من الصلاة على النبي ﷺ، قال:", "en": "And send many blessings on the Prophet ﷺ. He said:",
+   "scene": "jumua", "pose": "stand", "say": "وأكثِرْ مِنَ الصلاةِ على النبيِّ صلّى اللهُ عليهِ وسلَّم، قال"},
+  {"kind": "dua", "chap": "٣ · الصلاة على النبي ﷺ", "tag": "رواه أبو داود · صححه الألباني", "text": "إنَّ من أفضل أيامكم يوم الجمعة… فأكثِروا عليَّ من الصلاة فيه، فإن صلاتكم معروضةٌ عليَّ",
+   "en": "Among the best of your days is Friday… so send many blessings on me in it, for your blessings are shown to me",
+   "scene": "jumua_close", "pose": "dua", "tr": "rise", "hl": ["فأكثِروا", "معروضةٌ"],
+   "say": "إنَّ مِن أفضَلِ أيّامِكُم يَومَ الجُمُعة… فأكثِروا عَلَيَّ مِنَ الصَّلاةِ فيه، فإنَّ صَلاتَكُم مَعروضَةٌ عَلَيَّ"},
+  {"kind": "cap", "chap": "جمعة مباركة", "text": "اللهم صلِّ وسلِّم على نبينا محمد", "en": "O Allah, send blessings and peace upon our Prophet Muhammad",
+   "scene": "jumua", "pose": "walk", "hl": ["محمد"], "say": "اللّهُمَّ صَلِّ وسَلِّمْ على نَبِيِّنا مُحَمَّد"}
+ ]
+}
