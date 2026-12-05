@@ -4,6 +4,7 @@ import { Avatar, AvatarProps } from "./avatar/Avatar";
 import { Dua, DuaProps } from "./dua/Dua";
 import { Salawat, SalawatProps, salawatLen } from "./dua/Salawat";
 import { Cover, CoverProps } from "./dua/Cover";
+import { QuranClip, QuranClipProps } from "./quran/QuranClip";
 import duaSample from "../public/voice/v02_dua/props.json";
 import { HelloWorld } from "./HelloWorld";
 import { Reel, ReelData } from "./reel/Reel";
@@ -48,6 +49,9 @@ export const RemotionRoot: React.FC = () => (
     />
     <Composition id="Dua" component={Dua} durationInFrames={900} fps={FPS} width={1080} height={1920} defaultProps={duaSample as unknown as DuaProps}
       calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil((props as DuaProps).durationSec * FPS) })} />
+    <Composition id="QuranClip" component={QuranClip} durationInFrames={900} fps={FPS} width={1080} height={1920}
+      defaultProps={{ video: "", rate: 1, audio: "", durationSec: 30, surah: "", reciter: "", handle: "", lines: [] } as QuranClipProps}
+      calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil((props as QuranClipProps).durationSec * FPS) })} />
     <Composition id="Salawat" component={Salawat} durationInFrames={900} fps={FPS} width={1080} height={1920}
       defaultProps={{ audio: "salawat/v06_salawat/audio.wav", count: 100, per: 1.2, intro: 4.5, hold: 3, outro: 4.5, handle: "@light.in.dunya" } as SalawatProps}
       calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil(salawatLen(props as SalawatProps) * FPS) })} />

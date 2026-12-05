@@ -1,0 +1,31 @@
+{
+ "id": "v21_mia",
+ "title": "مائة مرة",
+ "source": "رواه مسلم",
+ "voice": true,
+ "style": "story",
+ "band": "ذكر الصباح والمساء",
+ "tts_voice": "Iapetus",
+ "music": "bed_2.wav",
+ "music_vol": 0.2,
+ "lines": [
+  {"kind": "cap", "chap": "كل صباح", "text": "دقيقتان كل صباح… ولا أحد يسبقك يوم القيامة", "en": "Two minutes every morning… and no one outdoes you on the Day of Judgement",
+   "scene": "dawn", "pose": "sit", "hl": ["دقيقتان"], "say": "دَقيقَتانِ كُلَّ صَباح… ولا أحَدَ يَسبِقُكَ يَومَ القِيامَة"},
+  {"kind": "cap", "chap": "الحديث", "text": "قال رسول الله ﷺ:", "en": "The Messenger of Allah ﷺ said:",
+   "scene": "dawn", "pose": "stand", "tr": "wipe", "say": "قالَ رَسولُ اللهِ صلّى اللهُ عليهِ وسلَّم"},
+  {"kind": "dua", "chap": "الذكر", "tag": "رواه مسلم", "text": "مَن قال حين يُصبح وحين يُمسي: سبحان الله وبحمده، مائةَ مرة",
+   "en": "Whoever says, morning and evening: “Glory be to Allah and praise be to Him” a hundred times",
+   "scene": "room", "pose": "sit", "tr": "iris", "hl": ["سبحان", "وبحمده"],
+   "say": "مَن قالَ حِينَ يُصبِحُ وحِينَ يُمسي: سُبحانَ اللهِ وبِحَمدِه، مِائَةَ مَرَّة"},
+  {"kind": "dua", "chap": "الجزاء", "tag": "رواه مسلم", "text": "لم يأتِ أحدٌ يوم القيامة بأفضلَ مما جاء به",
+   "en": "no one will come on the Day of Judgement with anything better than what he brings",
+   "scene": "night_sky", "pose": "lookup", "tr": "rise", "hl": ["بأفضلَ"],
+   "say": "لَم يَأتِ أحَدٌ يَومَ القِيامَةِ بِأفضَلَ مِمّا جاءَ بِه"},
+  {"kind": "dua", "chap": "الجزاء", "tag": "رواه مسلم", "text": "إلا أحدٌ قال مثلَ ما قال، أو زاد عليه",
+   "en": "except someone who said the same, or more",
+   "scene": "mosque_in", "pose": "dua", "hl": ["زاد"],
+   "say": "إلّا أحَدٌ قالَ مِثلَ ما قال، أو زادَ عَلَيه"},
+  {"kind": "cap", "chap": "الآن", "text": "ابدأ الآن: سبحان الله وبحمده", "en": "Start now: Subhan Allah wa bihamdih",
+   "scene": "dawn", "pose": "dua", "hl": ["الآن"], "say": "اِبدَأ الآن: سُبحانَ اللهِ وبِحَمدِه"}
+ ]
+}

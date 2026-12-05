@@ -18,7 +18,7 @@ Folder rules ("ready to go/"):
 The token is read from .env and never printed.
 """
 import tempfile
-import datetime, json, os, pathlib, shutil, subprocess, sys, time, traceback
+import datetime, json, os, re, pathlib, shutil, subprocess, sys, time, traceback
 import urllib.error, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -250,6 +250,15 @@ def queue():
     return sorted((p for p in READY.glob("*.mp4") if not p.with_suffix(".at").exists()), key=lambda p: p.stat().st_mtime)
 
 
+def kind_of(p):
+    """quran clips are named q01_..., everything else is a hadith/dua reel"""
+    return "quran" if re.match(r"q\d", p.stem) else "hadith"
+
+
+def slot_kind(key):
+    return CFG.get("slot_kinds", {}).get(key)
+
+
 def timed():
     """Videos with a fixed time: [(datetime, path)]"""
     out = []
@@ -376,6 +385,8 @@ def tick():
             # wait (the slot stays open for GRACE_MIN), so a late post never lands right next to another
             log(f"slot {slot}: waiting, the last post was only {int((now - last).total_seconds() // 60)} min ago")
             return
+        if slot and slot_kind(slot):
+            q = [p for p in q if kind_of(p) == slot_kind(slot)]
         if slot:
             if not q and CFG.get("auto_make"):
                 made = make_reel(state)
