@@ -5,7 +5,7 @@ import { loadFont as loadAmiri } from "@remotion/google-fonts/Amiri";
 import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
 import { F } from "../reel/theme";
-import { Pose } from "./Man";
+import { GULF, OutfitCtx, Pose } from "./Man";
 import { PropLayer } from "./Props";
 import { SCENES } from "./Scenes";
 
@@ -14,7 +14,7 @@ const GOLD = "#F2C48A", CREAM = "#FFF3DC";
 
 export type CoverProps = {
   scene: string; pose: Pose; prop?: string; propY?: number; at?: number; zoom?: number;
-  pill?: string; title: string[]; hl?: string[]; size?: number; sub?: string; handle: string;
+  outfit?: "gulf"; pill?: string; title: string[]; hl?: string[]; size?: number; sub?: string; handle: string;
 };
 
 const Title: React.FC<{ line: string; hl: string[] }> = ({ line, hl }) => (
@@ -32,7 +32,7 @@ export const Cover: React.FC<CoverProps> = (p) => {
     <AbsoluteFill style={{ background: "#0B0907" }}>
       <AbsoluteFill style={{ transform: `scale(${p.zoom ?? 1.15})`, transformOrigin: "50% 0%" }}>{/* man lower and bigger: title has the sky */}
         <svg width="100%" height="100%" viewBox="0 0 1080 1920">
-          <Comp t={t} d={6} u="cv" pose={p.pose} />
+          <OutfitCtx.Provider value={p.outfit === "gulf" ? GULF : null}><Comp t={t} d={6} u="cv" pose={p.pose} /></OutfitCtx.Provider>
           {p.prop && <PropLayer name={p.prop} t={1.6} dur={99} u="cvp" fps={30} y={p.propY ?? 1010} s={0.9} />}
         </svg>
       </AbsoluteFill>

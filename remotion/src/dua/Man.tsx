@@ -2,6 +2,12 @@
 // (x, y) = point between the feet. Height at s=1 is about 560px.
 import React from "react";
 
+// Outfit for the hero, set once per reel with <OutfitCtx.Provider>. It applies to every man whose
+// thobe colour is not given explicitly (side characters keep their own colours).
+export type Outfit = { thobe: string; shade: string; rim?: string; head: "kufi" | "ghutra"; cloth?: string; clothShade?: string; agal?: string; trim?: string; stripes?: boolean };
+export const GULF: Outfit = { thobe: "#2A2A33", shade: "#15151B", rim: "#E8C27A", head: "ghutra", cloth: "#F3F1EC", clothShade: "#C9C5BB", agal: "#121214", trim: "#C9A25E", stripes: true };
+export const OutfitCtx = React.createContext<Outfit | null>(null);
+
 export type Pose = "stand" | "dua" | "walk" | "sit" | "kneel" | "talk" | "lookup";
 export type ManProps = {
   x: number; y: number; s?: number; pose?: Pose; t: number;
@@ -12,10 +18,18 @@ export type ManProps = {
 const arm = (sx: number, sy: number, ex: number, ey: number, hx: number, hy: number) =>
   `M ${sx} ${sy} Q ${ex} ${ey} ${hx} ${hy}`;
 
-export const Man: React.FC<ManProps> = ({
-  x, y, s = 1, pose = "stand", t, thobe = "#F3EEE4", shade = "#C9C1B2", skin = "#C68A5E",
-  beard = "#2B211C", cap = "#F7F3EA", rim = "#FFD9A0", rimSide = 1, uid, phase = 0,
-}) => {
+export const Man: React.FC<ManProps> = (props) => {
+  const ctx = React.useContext(OutfitCtx);
+  const o = ctx && props.thobe === undefined ? ctx : null;
+  const {
+    x, y, s = 1, pose = "stand", t, skin = "#C68A5E", beard = "#2B211C", rimSide = 1, uid, phase = 0,
+  } = props;
+  const thobe = o ? o.thobe : props.thobe ?? "#F3EEE4";
+  const shade = o ? o.shade : props.shade ?? "#C9C1B2";
+  const rim = o?.rim ?? props.rim ?? "#FFD9A0";
+  const ghutra = o?.head === "ghutra";
+  const cap = ghutra ? null : props.cap === undefined ? "#F7F3EA" : props.cap;
+  const trim = o?.trim ?? shade;
   const tt = t + phase;
   const seated = pose === "sit" || pose === "kneel";
   const walk = pose === "walk";
@@ -86,12 +100,21 @@ export const Man: React.FC<ManProps> = ({
       {/* rim light along the lit edge */}
       <path d={body} fill="none" stroke={rim} strokeWidth={4} opacity={0.22} />
       {/* placket + buttons */}
-      <path d={`M 0 ${sh + 2} L 0 ${sh + 150}`} stroke={shade} strokeWidth={3} opacity={0.8} />
-      {[0, 1, 2].map((i) => <circle key={i} cx={0} cy={sh + 40 + i * 40} r={4} fill={shade} />)}
+      {o?.stripes && !seated && [-70, -48, -26, 26, 48, 70].map((dx) => <path key={dx} d={`M ${dx * 0.8} ${sh + 20} L ${dx * 1.25} ${-10}`} stroke="#FFFFFF" strokeWidth={1.6} opacity={0.07} />)}
+      <path d={`M 0 ${sh + 2} L 0 ${sh + 150}`} stroke={trim} strokeWidth={3} opacity={0.8} />
+      {[0, 1, 2].map((i) => <circle key={i} cx={0} cy={sh + 40 + i * 40} r={4} fill={trim} />)}
       {/* collar */}
-      <path d={`M -34 ${sh - 2} Q 0 ${sh + 22} 34 ${sh - 2}`} fill="none" stroke={shade} strokeWidth={5} />
+      <path d={`M -34 ${sh - 2} Q 0 ${sh + 22} 34 ${sh - 2}`} fill="none" stroke={trim} strokeWidth={5} />
       {/* folds */}
       {!seated && <path d={`M -40 ${sh + 200} Q -48 ${-120} -52 ${-14} M 46 ${sh + 220} Q 52 ${-120} 58 ${-14}`} stroke={shade} strokeWidth={3} fill="none" opacity={0.5} />}
+      {/* ghutra drape over the shoulders (under the arms, so raised hands stay in front) */}
+      {ghutra && (
+        <g>
+          <path d={`M 0 ${headY - 96} C 74 ${headY - 96}, 86 ${headY - 30}, 88 ${headY + 20} C 92 ${headY + 92}, 108 ${headY + 140}, 122 ${headY + 178} L -122 ${headY + 178} C -108 ${headY + 140}, -92 ${headY + 92}, -88 ${headY + 20} C -86 ${headY - 30}, -74 ${headY - 96}, 0 ${headY - 96} Z`} fill={o!.cloth} />
+          <path d={`M 70 ${headY + 10} C 76 ${headY + 80}, 90 ${headY + 130}, 104 ${headY + 172} M -70 ${headY + 10} C -76 ${headY + 80}, -90 ${headY + 130}, -104 ${headY + 172} M 40 ${headY + 70} C 50 ${headY + 110}, 60 ${headY + 150}, 66 ${headY + 176}`} stroke={o!.clothShade} strokeWidth={4} fill="none" opacity={0.8} />
+          <path d={`M ${rimSide * 80} ${headY - 40} C ${rimSide * 92} ${headY + 40}, ${rimSide * 104} ${headY + 120}, ${rimSide * 118} ${headY + 170}`} stroke={rim} strokeWidth={4} opacity={0.4} fill="none" />
+        </g>
+      )}
       {/* arms (sleeves) + hands */}
       {[L, R].map((a, i) => (
         <g key={i}>
@@ -110,8 +133,8 @@ export const Man: React.FC<ManProps> = ({
       <g transform={`rotate(${tilt} 0 ${headY + 60})`}>
         <ellipse cx={0} cy={headY} rx={60} ry={68} fill={`url(#${sk})`} />
         {/* ears */}
-        <ellipse cx={-60} cy={headY + 4} rx={10} ry={16} fill={shadeOf(skin)} />
-        <ellipse cx={60} cy={headY + 4} rx={10} ry={16} fill={shadeOf(skin)} />
+        {!ghutra && <ellipse cx={-60} cy={headY + 4} rx={10} ry={16} fill={shadeOf(skin)} />}
+        {!ghutra && <ellipse cx={60} cy={headY + 4} rx={10} ry={16} fill={shadeOf(skin)} />}
         {/* beard */}
         {beard && (
           <path d={`M -58 ${headY - 2} C -58 ${headY + 60}, -30 ${headY + 98}, 0 ${headY + 100} C 30 ${headY + 98}, 58 ${headY + 60}, 58 ${headY - 2} C 50 ${headY + 30}, 34 ${headY + 22}, 0 ${headY + 26} C -34 ${headY + 22}, -50 ${headY + 30}, -58 ${headY - 2} Z`} fill={beard} />
@@ -137,6 +160,14 @@ export const Man: React.FC<ManProps> = ({
               const row = Math.floor(i / 6), col = i % 6;
               return <circle key={i} cx={-40 + col * 16 + (row % 2) * 8} cy={headY - 40 - row * 14} r={2.6} fill={shadeOf(cap)} />;
             })}
+          </g>
+        )}
+        {ghutra && (
+          <g>
+            <path d={`M -66 ${headY - 18} Q 0 ${headY - 40} 66 ${headY - 18} L 70 ${headY - 46} C 50 ${headY - 100}, -50 ${headY - 100}, -70 ${headY - 46} Z`} fill={o!.cloth} />
+            <path d={`M -66 ${headY - 18} Q 0 ${headY - 40} 66 ${headY - 18}`} stroke={o!.clothShade} strokeWidth={4} fill="none" />
+            <ellipse cx={0} cy={headY - 66} rx={66} ry={15} fill="none" stroke={o!.agal} strokeWidth={9} />
+            <ellipse cx={0} cy={headY - 78} rx={62} ry={13} fill="none" stroke={o!.agal} strokeWidth={8} />
           </g>
         )}
         {/* rim light on head */}

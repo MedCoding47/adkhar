@@ -1,0 +1,8 @@
+{"id": "s03_falah", "title": "النجاح والفلاح", "speaker": "الشيخ ياسر الحزيمي", "source_video": "https://www.youtube.com/watch?v=rI2Bg2u6vnw", "trim": [0.0, 33.0],
+ "lines": [
+  {"s": 0.3, "e": 5.0, "text": "النجاح: هو تحقيق ما تريده أنت", "hl": ["النجاح:"], "en": "Success: achieving what YOU want", "scene": "hall", "pose": "stand"},
+  {"s": 6.36, "e": 11.3, "text": "والفلاح: تحقيق ما يريده الله منك", "hl": ["والفلاح:"], "en": "Falah: achieving what ALLAH wants from you", "scene": "dunes", "pose": "lookup"},
+  {"s": 11.3, "e": 18.66, "text": "فإن حققت الأولى على حساب الثانية… فهذا هو الفشل", "hl": ["الفشل"], "en": "If you gain the first at the cost of the second… that is failure", "scene": "hourglass", "pose": "stand"},
+  {"s": 18.66, "e": 25.0, "text": "وإن حققت الثانية ولو غابت الأولى… فهذا قمة النجاح", "hl": ["قمة"], "en": "If you gain the second, even without the first… that is the peak of success", "scene": "roof", "pose": "walk"},
+  {"s": 25.12, "e": 32.12, "text": "ولو اجتمع لك نجاحٌ مع فلاح… فأنت في فردوسٍ أرضي", "hl": ["فردوسٍ"], "en": "And if both come together… you live in a paradise on earth", "scene": "roof", "pose": "dua"}
+ ]}

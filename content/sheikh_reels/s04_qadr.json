@@ -1,0 +1,9 @@
+{"id": "s04_qadr", "title": "خذها قاعدة", "speaker": "الشيخ ياسر الحزيمي", "source_video": "https://www.youtube.com/watch?v=rI2Bg2u6vnw", "trim": [0.0, 27.95],
+ "lines": [
+  {"s": 0.0, "e": 2.48, "text": "خذها قاعدة:", "hl": ["قاعدة:"], "en": "Take this as a rule:", "scene": "hall", "pose": "stand"},
+  {"s": 2.48, "e": 6.52, "text": "إن حطّ الناسُ من قدرك… فلن يغيّروا من قدرك", "hl": ["قدرك"], "en": "If people lower your worth… they won't change your worth", "scene": "dunes", "pose": "stand"},
+  {"s": 6.52, "e": 9.5, "text": "هذه أقدارُ الله عز وجل", "hl": ["الله"], "en": "These are Allah's decrees", "scene": "dunes", "pose": "lookup"},
+  {"s": 9.96, "e": 16.0, "text": "يجي يقول: فلان ما ينجح… فلان ما يقدر… من أنت؟!", "hl": ["أنت؟!"], "en": "Don't say: he won't succeed… he can't… who are you?!", "scene": "hourglass", "pose": "talk"},
+  {"s": 16.66, "e": 22.42, "text": "الله يوفّق من يشاء… ومن ينتقدك لن ينقص من قدرك شيئًا", "hl": ["يوفّق"], "en": "Allah grants success to whom He wills… criticism takes nothing from you", "scene": "roof", "pose": "walk"},
+  {"s": 22.42, "e": 27.6, "text": "ومن يمدحك لن ينفعك بشيء… لأن النافع والضار هو الله", "hl": ["الله"], "en": "and praise won't benefit you… for the One who benefits and harms is Allah", "scene": "hall", "pose": "dua"}
+ ]}

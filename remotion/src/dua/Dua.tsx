@@ -3,7 +3,7 @@ import { loadFont as loadAmiri } from "@remotion/google-fonts/Amiri";
 import React from "react";
 import { AbsoluteFill, Audio, interpolate, random, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, EASE, F } from "../reel/theme";
-import { Pose } from "./Man";
+import { GULF, OutfitCtx, Pose } from "./Man";
 import { Hook, HookTitle } from "./Cover";
 import { PropLayer } from "./Props";
 import { SCENES } from "./Scenes";
@@ -12,7 +12,7 @@ const amiri = loadAmiri("normal", { weights: ["400", "700"], subsets: ["arabic"]
 type W = { w: string; s: number; e: number };
 type Seg = { kind: "cap" | "dua"; start: number; end: number; sceneEnd: number; text: string; scene: string; pose: Pose; words: W[];
   prop?: string; propAt?: number; tr?: "fade" | "iris" | "wipe" | "rise"; hl?: string[]; en?: string; chap?: string; tag?: string };
-export type DuaProps = { id: string; title: string; audio: string; durationSec: number; source: string; handle: string; segments: Seg[]; speechEnd?: number; cta?: boolean; hook?: Hook; hookEnd?: number; loop?: boolean; style?: "story"; band?: string };
+export type DuaProps = { id: string; title: string; audio: string; durationSec: number; source: string; handle: string; segments: Seg[]; speechEnd?: number; cta?: boolean; hook?: Hook; hookEnd?: number; loop?: boolean; style?: "story" | "night"; band?: string; outfit?: "gulf"; speaker?: string };
 
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = { ...cl, easing: EASE };
@@ -135,6 +135,33 @@ const Band: React.FC<{ title: string; source: string; handle: string }> = ({ tit
   </div>
 );
 
+
+// "night" look (12/12, after two reels the user sent): one line at the top in white with a gold key
+// word that lights up as it is spoken, English in gold italic under it, the speaker's name low down.
+const GOLDN = "#F2C48A";
+const NightLine: React.FC<{ seg: Seg; t: number; first: boolean }> = ({ seg, t, first }) => {
+  const toks = seg.text.split(/[ \t\n]+/).filter(Boolean);
+  const n = toks.length, ws = seg.words;
+  const quran = seg.text.includes("﴿");
+  const o = (first ? 1 : interpolate(t, [seg.start - 0.2, seg.start + 0.1], [0, 1], cl)) * interpolate(t, [seg.sceneEnd - 0.25, seg.sceneEnd + 0.05], [1, 0], cl);
+  const y = first ? 0 : interpolate(t, [seg.start - 0.2, seg.start + 0.35], [16, 0], ease);
+  const size = n <= 4 ? 76 : n <= 7 ? 66 : n <= 10 ? 58 : 52;
+  return (
+    <div style={{ position: "absolute", top: 270, left: 70, right: 70, display: "flex", flexDirection: "column", alignItems: "center", direction: "rtl", opacity: o, transform: `translateY(${y}px)` }}>
+      <div style={{ fontFamily: quran ? amiri.fontFamily : F.ar, fontWeight: 700, fontSize: size, lineHeight: quran ? 1.8 : 1.5, color: "#FFFFFF", textAlign: "center", textWrap: "balance", textShadow: "0 4px 26px rgba(0,0,0,0.75)" } as React.CSSProperties}>
+        {toks.map((w, i) => {
+          const at = ws.length ? ws[Math.min(ws.length - 1, Math.floor((i * ws.length) / n))].s : seg.start + (i / n) * (seg.end - seg.start);
+          const on = first && i === 0 ? true : t >= at - 0.05;
+          const hot = (seg.hl ?? []).some((h) => w.includes(h)) || quran;
+          const pk = hot && !quran ? interpolate(t, [at, at + 0.18, at + 0.45], [1, 1.1, 1], cl) : 1;
+          return <span key={i} style={{ display: "inline-block", marginInline: "0.12em", transform: `scale(${pk})`, opacity: on ? 1 : 0.35, color: hot && on ? GOLDN : undefined, textShadow: hot && on ? "0 0 26px rgba(242,196,138,0.5), 0 4px 26px rgba(0,0,0,0.75)" : undefined }}>{w}</span>;
+        })}
+      </div>
+      {seg.en && <div style={{ direction: "ltr", fontFamily: amiri.fontFamily, fontStyle: "italic", fontSize: 34, lineHeight: 1.3, color: GOLDN, textAlign: "center", marginTop: 6, maxWidth: 860, textShadow: "0 3px 14px rgba(0,0,0,0.9)", opacity: interpolate(t, [seg.start + 0.2, seg.start + 0.6], [0, 1], cl) * (first ? 1 : 1) }}>{seg.en}</div>}
+    </div>
+  );
+};
+
 // end card: our handle + follow / like / save / share icons popping in one after another
 const ICONS: [string, string][] = [
   ["M 12 12 m -4 0 a 4 4 0 1 0 8 0 a 4 4 0 1 0 -8 0 M 4 21 c 0 -4 4 -6 8 -6 s 8 2 8 6 M 19 4 v 6 M 16 7 h 6", "تابع"],
@@ -185,19 +212,34 @@ export const Dua: React.FC<DuaProps> = (p) => {
   const duaSegs = segs.filter((s) => s.kind === "dua");
   const doneN = duaSegs.filter((s) => t >= s.start).length;
   const story = p.style === "story";
+  const nightLook = p.style === "night";
 
   return (
+    <OutfitCtx.Provider value={p.outfit === "gulf" ? GULF : null}>
     <AbsoluteFill style={{ background: "#0B0907" }}>
       {segs.map((s, i) => {
         const st = i === 0 ? 0 : s.start - XF / 2;
         const dur = s.sceneEnd - st;
         return (
           <Sequence key={i} from={Math.round(st * fps)} durationInFrames={Math.max(1, Math.round((dur + XF) * fps))} layout="none">
-            <Scene seg={s} dur={dur} idx={i} hold={p.hook ? Math.max(0, (p.hookEnd ?? 1.8) + 0.3 - st) : 0} lift={story ? 120 : LIFT} />
+            <Scene seg={s} dur={dur} idx={i} hold={p.hook ? Math.max(0, (p.hookEnd ?? 1.8) + 0.3 - st) : 0} lift={story || nightLook ? 120 : LIFT} />
           </Sequence>
         );
       })}
-      {story ? (
+      {nightLook ? (
+        <>
+          <AbsoluteFill style={{ background: "radial-gradient(120% 75% at 50% 55%, rgba(0,0,0,0) 48%, rgba(0,0,0,0.55) 100%)" }} />
+          <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 30%, rgba(0,0,0,0) 45%)" }} />
+          <Grain />
+          {segs.map((s, i) => ((i === 0 || t >= s.start - 0.3) && t < s.sceneEnd + 0.05 ? <NightLine key={i} seg={s} t={t} first={i === 0} /> : null))}
+          <div style={{ position: "absolute", top: 1395, width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: 6, direction: "rtl" }}>
+            {p.speaker && <div style={{ fontFamily: F.ar, fontWeight: 600, fontSize: 30, color: GOLDN, border: `1.5px solid rgba(242,196,138,0.6)`, borderRadius: 40, padding: "4px 26px 8px", background: "rgba(10,10,16,0.45)" }}>{p.speaker}</div>}
+            <div style={{ fontFamily: F.ar, fontWeight: 500, fontSize: 24, color: "rgba(242,235,221,0.65)", direction: "ltr" }}>{p.handle}</div>
+          </div>
+          <AbsoluteFill style={{ background: "#000", opacity: interpolate(t, [0, p.durationSec - 0.6, p.durationSec], [0, 0, 1], cl) }} />
+          <Audio src={staticFile(p.audio)} />
+        </>
+      ) : story ? (
         <>
           <AbsoluteFill style={{ background: "radial-gradient(120% 75% at 50% 52%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.45) 100%)" }} />
           <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 22%)" }} />
@@ -227,5 +269,6 @@ export const Dua: React.FC<DuaProps> = (p) => {
       <Audio src={staticFile(p.audio)} />
       </>)}
     </AbsoluteFill>
+    </OutfitCtx.Provider>
   );
 };

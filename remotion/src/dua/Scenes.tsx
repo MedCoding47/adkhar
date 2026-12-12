@@ -563,7 +563,138 @@ const Jumua: React.FC<SP & { close?: boolean }> = ({ t, d, u, pose, close }) => 
   );
 };
 
+
+// ---------- "night" look (12/12): cinematic stages for the sheikh-voice reels ----------
+// spotlight cone from above onto the hero
+const Spot: React.FC<{ u: string; x: number; top?: number; w?: number; y: number; o?: number }> = ({ u, x, top = 0, w = 420, y, o = 0.22 }) => (
+  <>
+    <defs>
+      <linearGradient id={`${u}-spot`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#FFF1D6" stopOpacity={o} />
+        <stop offset="1" stopColor="#FFF1D6" stopOpacity={0.02} />
+      </linearGradient>
+    </defs>
+    <path d={`M ${x - 70} ${top} L ${x + 70} ${top} L ${x + w / 2} ${y} L ${x - w / 2} ${y} Z`} fill={`url(#${u}-spot)`} />
+    <ellipse cx={x} cy={y} rx={w / 2} ry={34} fill="#FFF1D6" opacity={o * 0.7} />
+  </>
+);
+const Skyline: React.FC<{ y: number; c: string; seed: string; win?: string; h?: number }> = ({ y, c, seed, win, h = 260 }) => {
+  const b: React.ReactNode[] = [];
+  let x = -20, i = 0;
+  while (x < 1100) {
+    const w = 50 + random(`${seed}w${i}`) * 90, hh = 60 + random(`${seed}h${i}`) * h;
+    b.push(<rect key={`b${i}`} x={x} y={y - hh} width={w} height={hh + 4} fill={c} />);
+    if (random(`${seed}d${i}`) > 0.7) b.push(<path key={`m${i}`} d={`M ${x + w / 2 - 22} ${y - hh} a 22 22 0 0 1 44 0 Z`} fill={c} />);
+    if (random(`${seed}t${i}`) > 0.82) b.push(<rect key={`t${i}`} x={x + w / 2 - 5} y={y - hh - 90} width={10} height={92} fill={c} />);
+    if (win) for (let k = 0; k < 4; k++) if (random(`${seed}q${i}${k}`) > 0.55) b.push(<rect key={`q${i}${k}`} x={x + 8 + random(`${seed}qx${i}${k}`) * (w - 22)} y={y - hh + 14 + random(`${seed}qy${i}${k}`) * (hh - 30)} width={7} height={10} fill={win} opacity={0.75} />);
+    x += w + 4; i++;
+  }
+  return <g>{b}</g>;
+};
+const StringLights: React.FC<{ y: number; t: number; u: string }> = ({ y, t, u }) => (
+  <g>
+    <rect x={150} y={y - 40} width={8} height={1240 - y} fill="#1A1512" />
+    <rect x={922} y={y - 40} width={8} height={1240 - y} fill="#1A1512" />
+    <path d={`M 154 ${y - 30} Q 540 ${y + 70} 926 ${y - 30}`} stroke="#2A221C" strokeWidth={3} fill="none" />
+    {[0.17, 0.34, 0.5, 0.66, 0.83].map((k, i) => {
+      const x = 154 + k * 772, yy = y - 30 + 4 * k * (1 - k) * 100;
+      return <Lantern key={i} x={x} y={yy + 140} s={0.5} t={t + i * 0.7} u={u} k={`sl${i}`} />;
+    })}
+  </g>
+);
+
+// 1) rooftop at dusk: city, string of lanterns, spotlight, a road of light
+const Roof: React.FC<SP> = ({ t, d, u, pose }) => (
+  <g>
+    <Sky u={u} stops={[[0, "#0D1024"], [0.38, "#262247"], [0.56, "#7A4A5C"], [0.66, "#E08A4E"], [0.7, "#2A1C1A"]]} />
+    <Stars t={t} n={50} maxY={600} seed="rf" />
+    <Glow u={u} k="sun" cx={760} cy={1180} r={300} c="#FFB35C" o={0.6} />
+    <Skyline y={1230} c="#1C1520" seed="rfa" h={300} win="#FFC77A" />
+    <rect x={0} y={1226} width={1080} height={700} fill="#17110F" />
+    <path d={`M 470 1226 L 610 1226 L 900 1920 L 180 1920 Z`} fill="#E8B27A" opacity={0.08} />
+    <StringLights y={800} t={t} u={u} />
+    <Spot u={u} x={540} y={G + 40} />
+    <Dust t={t} n={22} c="#FFE7C2" box={[300, 300, 780, 1300]} />
+    <Man uid={`${u}-m`} x={pose === "walk" ? interpolate(t, [0, d], [500, 580], cl) : 540} y={G + 40} s={0.72} pose={pose} t={t} rimSide={1} />
+  </g>
+);
+
+// 2) hall: navy wall, tall arched window onto the night city, two wall lamps, polished floor with reflection
+const Hall: React.FC<SP> = ({ t, u, pose }) => (
+  <g>
+    <Sky u={u} stops={[[0, "#0A0F1E"], [1, "#16203A"]]} />
+    <defs>
+      <clipPath id={`${u}-arch`}><path d="M 330 1280 V 640 C 330 400, 750 400, 750 640 V 1280 Z" /></clipPath>
+      <linearGradient id={`${u}-night`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0B1A3A" /><stop offset="1" stopColor="#3A3A6A" /></linearGradient>
+    </defs>
+    <g clipPath={`url(#${u}-arch)`}>
+      <rect x={330} y={400} width={420} height={900} fill={`url(#${u}-night)`} />
+      <Stars t={t} n={40} maxY={900} seed="hl" />
+      <circle cx={660} cy={720} r={30} fill="#F4F1FF" />
+      <Skyline y={1290} c="#0E1428" seed="hla" h={200} win="#FFCF8A" />
+    </g>
+    <path d="M 330 1280 V 640 C 330 400, 750 400, 750 640 V 1280" fill="none" stroke="#C9A25E" strokeWidth={10} opacity={0.75} />
+    <path d="M 300 1280 V 630 C 300 370, 780 370, 780 630 V 1280" fill="none" stroke="#C9A25E" strokeWidth={3} opacity={0.4} />
+    {[170, 910].map((x, i) => (
+      <g key={x}>
+        <Glow u={u} k={`w${i}`} cx={x} cy={780} r={210} c="#FFC27A" o={0.5 + 0.08 * Math.sin(t * 3 + i)} />
+        <rect x={x - 14} y={770} width={28} height={46} rx={8} fill="#FFE2B0" />
+        <rect x={x - 22} y={816} width={44} height={10} rx={4} fill="#8A6A3A" />
+      </g>
+    ))}
+    <rect x={0} y={1280} width={1080} height={640} fill="#0C1224" />
+    <rect x={0} y={1280} width={1080} height={4} fill="#C9A25E" opacity={0.35} />
+    {/* reflection */}
+    <g transform={`translate(0 ${2 * (G + 30)}) scale(1 -1)`} opacity={0.18}>
+      <Man uid={`${u}-r`} x={540} y={G + 30} s={0.86} pose={pose} t={t} rimSide={1} />
+    </g>
+    <Dust t={t} n={20} c="#DDE6FF" box={[300, 500, 780, 1300]} />
+    <Man uid={`${u}-m`} x={540} y={G + 30} s={0.86} pose={pose} t={t} rimSide={1} />
+  </g>
+);
+
+// 3) hourglass: dark stage, a big glass timer with falling sand next to the hero (scenes about time)
+const Hourglass: React.FC<SP> = ({ t, d, u, pose }) => {
+  const k = Math.min(1, t / Math.max(d, 1)) * 0.6 + 0.2; // sand already running
+  const hx = 790, top = 640, mid = 960, bot = 1280;
+  return (
+    <g>
+      <Sky u={u} stops={[[0, "#0B0A10"], [1, "#1C1620"]]} />
+      <Glow u={u} k="g" cx={hx} cy={mid} r={420} c="#E8B27A" o={0.28} />
+      <Spot u={u} x={420} y={G + 40} w={380} o={0.18} />
+      <rect x={0} y={G + 20} width={1080} height={700} fill="#110E12" />
+      <g>
+        <rect x={hx - 150} y={top - 30} width={300} height={30} rx={8} fill="#6A4A2A" />
+        <rect x={hx - 150} y={bot} width={300} height={30} rx={8} fill="#6A4A2A" />
+        {[-140, 140].map((dx) => <rect key={dx} x={hx + dx - 7} y={top} width={14} height={bot - top} fill="#7A5832" />)}
+        <path d={`M ${hx - 120} ${top} C ${hx - 120} ${mid - 120}, ${hx - 12} ${mid - 40}, ${hx - 12} ${mid} C ${hx - 12} ${mid + 40}, ${hx - 120} ${mid + 120}, ${hx - 120} ${bot} L ${hx + 120} ${bot} C ${hx + 120} ${mid + 120}, ${hx + 12} ${mid + 40}, ${hx + 12} ${mid} C ${hx + 12} ${mid - 40}, ${hx + 120} ${mid - 120}, ${hx + 120} ${top} Z`} fill="#BFD6F0" opacity={0.12} stroke="#E8DCC8" strokeWidth={3} strokeOpacity={0.5} />
+        {/* sand top (shrinking) and bottom (growing) */}
+        <path d={`M ${hx - 100 * (1 - k)} ${mid - 260 * (1 - k)} Q ${hx} ${mid - 250 * (1 - k) - 20} ${hx + 100 * (1 - k)} ${mid - 260 * (1 - k)} L ${hx + 10} ${mid - 8} L ${hx - 10} ${mid - 8} Z`} fill="#E8B86A" />
+        <path d={`M ${hx - 118} ${bot} L ${hx + 118} ${bot} L ${hx + 118} ${bot - 30 - 160 * k} Q ${hx} ${bot - 90 - 200 * k} ${hx - 118} ${bot - 30 - 160 * k} Z`} fill="#E8B86A" />
+        <rect x={hx - 3} y={mid - 6} width={6} height={bot - mid - 40 - 180 * k} fill="#F2C88A" opacity={0.9} />
+        {Array.from({ length: 6 }).map((_, i) => <circle key={i} cx={hx + Math.sin(t * 7 + i) * 3} cy={mid + ((t * 380 + i * 60) % Math.max(20, bot - mid - 60 - 180 * k))} r={2.5} fill="#FFE2B0" />)}
+      </g>
+      <Dust t={t} n={18} c="#FFE2B0" box={[200, 500, 1000, 1300]} />
+      <Man uid={`${u}-m`} x={400} y={G + 40} s={0.8} pose={pose} t={t} rimSide={1} />
+    </g>
+  );
+};
+
+// 4) desert night: dunes under a huge moon, lone hero
+const Dunes: React.FC<SP> = ({ t, d, u, pose }) => (
+  <g>
+    <Sky u={u} stops={[[0, "#070A18"], [0.5, "#17213F"], [0.72, "#3B3A5A"]]} />
+    <Stars t={t} n={140} maxY={1000} seed="dn" />
+    <Glow u={u} k="moon" cx={540} cy={930} r={420} c="#E9E4FF" o={0.35} />
+    <circle cx={540} cy={930} r={170} fill="#F1ECDD" />
+    <circle cx={485} cy={895} r={24} fill="#DDD6C4" opacity={0.6} /><circle cx={600} cy={985} r={16} fill="#DDD6C4" opacity={0.5} />
+    <Hills layers={[{ y: 1150, c: "#2E2A40", amp: 70, ph: 0.4 }, { y: 1230, c: "#463A44", amp: 50, ph: 1.7 }, { y: 1320, c: "#5C4838", amp: 40, ph: 2.6 }]} px={t * 4} />
+    <Man uid={`${u}-m`} x={pose === "walk" ? interpolate(t, [0, d], [480, 600], cl) : 540} y={G + 60} s={0.62} pose={pose} t={t} rimSide={-1} rim="#E9E4FF" />
+  </g>
+);
+
 export const SCENES: Record<string, React.FC<SP>> = {
+  roof: Roof, hall: Hall, hourglass: Hourglass, dunes: Dunes,
   mosque_out: MosqueOut, night_sky: NightSky, dawn: Dawn, tree: TreeScene, room: Room, street: Street,
   table: Table, garden: Garden, family: Family, rain: RainScene, sea: Sea, light: Light, road: Road,
   storm: Storm, mosque_in: (p) => <MosqueIn {...p} />, mosque_in_wide: (p) => <MosqueIn {...p} wide />, group: Group,

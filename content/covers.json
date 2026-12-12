@@ -340,5 +340,69 @@
   ],
   "size": 140,
   "sub": ""
+ },
+ "s01_ayyam": {
+  "zoom": 1.04,
+  "sub": "",
+  "outfit": "gulf",
+  "scene": "dunes",
+  "pose": "stand",
+  "pill": "الشيخ علاء جابر",
+  "title": [
+   "الدنيا",
+   "ثلاثة أيام"
+  ],
+  "hl": [
+   "ثلاثة"
+  ],
+  "size": 140
+ },
+ "s02_phone": {
+  "zoom": 1.04,
+  "sub": "",
+  "outfit": "gulf",
+  "scene": "hall",
+  "pose": "talk",
+  "pill": "الشيخ علاء جابر",
+  "title": [
+   "٥ ساعات",
+   "على التلفون؟"
+  ],
+  "hl": [
+   "٥"
+  ],
+  "size": 130
+ },
+ "s03_falah": {
+  "zoom": 1.04,
+  "sub": "",
+  "outfit": "gulf",
+  "scene": "roof",
+  "pose": "dua",
+  "pill": "الشيخ ياسر الحزيمي",
+  "title": [
+   "النجاح",
+   "أم الفلاح؟"
+  ],
+  "hl": [
+   "الفلاح؟"
+  ],
+  "size": 140
+ },
+ "s04_qadr": {
+  "zoom": 1.04,
+  "sub": "",
+  "outfit": "gulf",
+  "scene": "hourglass",
+  "pose": "stand",
+  "pill": "الشيخ ياسر الحزيمي",
+  "title": [
+   "خذها",
+   "قاعدة"
+  ],
+  "hl": [
+   "قاعدة"
+  ],
+  "size": 150
  }
 }

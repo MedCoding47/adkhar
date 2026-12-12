@@ -1,0 +1,12 @@
+{"id": "s01_ayyam", "title": "الدنيا ثلاثة أيام", "speaker": "الشيخ علاء جابر", "source_video": "https://www.youtube.com/watch?v=_LamsT4asMA", "trim": [4.0, 57.0],
+ "lines": [
+  {"s": 4.32, "e": 6.34, "text": "قال الحسن البصري: الدنيا ثلاثة أيام", "hl": ["ثلاثة"], "en": "Al-Hasan al-Basri said: this world is three days", "scene": "dunes", "pose": "stand"},
+  {"s": 7.46, "e": 12.14, "text": "يومُ أمسِ مضى… ما بيدك منه شيء، لا يعود", "hl": ["مضى"], "en": "Yesterday is gone… nothing of it is in your hands", "scene": "hourglass", "pose": "stand"},
+  {"s": 12.86, "e": 17.06, "text": "ويومُ غدٍ… لا تدري أتدركه أم لا", "hl": ["غدٍ"], "en": "Tomorrow… you don't know if you will reach it", "scene": "roof", "pose": "lookup"},
+  {"s": 17.62, "e": 22.68, "text": "ويومٌ أنت فيه… فهذا هو حياتك، فاستغلّه", "hl": ["حياتك"], "en": "And the day you are in… that is your life, so use it", "scene": "roof", "pose": "walk"},
+  {"s": 23.54, "e": 28.92, "text": "كم من مُقبلِ يومٍ… لا يُكمله", "hl": ["يُكمله"], "en": "How many begin a day… and never finish it", "scene": "hall", "pose": "stand"},
+  {"s": 29.74, "e": 35.06, "text": "كم واحد قام في الصباح، فذهب إلى عمله أو جامعته", "hl": ["الصباح"], "en": "How many woke up and went to work or university", "scene": "roof", "pose": "walk"},
+  {"s": 36.56, "e": 42.1, "text": "ولكنه أمسى بين القبور… مدفونًا", "hl": ["القبور"], "en": "but by evening he was among the graves", "scene": "dunes", "pose": "stand"},
+  {"s": 42.44, "e": 50.86, "text": "وكم واحد نام في المساء وأراد أن يُصبح… ولكن الله كتب عليه الموت", "hl": ["الموت"], "en": "How many slept wanting to wake… but Allah decreed death for him", "scene": "hall", "pose": "sit"},
+  {"s": 50.86, "e": 55.72, "text": "فكانت تلك… النومةَ الأخيرة", "hl": ["الأخيرة"], "en": "and that was his last sleep", "scene": "dunes", "pose": "dua"}
+ ]}

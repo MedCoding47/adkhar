@@ -1,0 +1,12 @@
+{"id": "s02_phone", "title": "٥ ساعات على التلفون", "speaker": "الشيخ علاء جابر", "source_video": "https://www.youtube.com/watch?v=_LamsT4asMA", "trim": [5.3, 62.6],
+ "lines": [
+  {"s": 5.52, "e": 11.88, "text": "افتح تلفونك وشوف… قدّيش قعدت عليه اليوم؟ من خمس لثمان ساعات", "hl": ["ساعات"], "en": "Open your phone and see how long you spent on it today… five to eight hours", "scene": "hall", "pose": "talk"},
+  {"s": 11.88, "e": 20.42, "text": "عارف شو يعني خمس ساعات على التلفون؟", "hl": ["خمس"], "en": "Do you know what five hours on the phone means?", "scene": "hourglass", "pose": "stand"},
+  {"s": 20.42, "e": 25.74, "text": "الخمس ساعات… بقرأ فيهم ١٥ جزء من القرآن", "hl": ["القرآن"], "en": "In five hours I can read 15 juz' of the Quran", "scene": "hall", "pose": "dua"},
+  {"s": 25.74, "e": 34.04, "text": "يعني بختم القرآن كل يومين مرة… وفي رمضان ١٥ مرة", "hl": ["١٥"], "en": "I could finish the Quran every two days… 15 times in Ramadan", "scene": "dunes", "pose": "lookup"},
+  {"s": 34.04, "e": 42.2, "text": "تخيّل! يقعد ٥ ساعات على التلفون… ويعجز عن ٢٠ صفحة في اليوم", "hl": ["٢٠"], "en": "Imagine! 5 hours on the phone… yet can't manage 20 pages a day", "scene": "roof", "pose": "talk"},
+  {"s": 42.2, "e": 50.1, "text": "وعند الصفحة التالتة… بيصير يتثاوب ويغفى", "hl": ["يتثاوب"], "en": "and by the third page… he starts yawning and dozing off", "scene": "hall", "pose": "sit"},
+  {"s": 50.1, "e": 56.02, "text": "وأنت نفسك… اللي بتكون على التلفون وعيونك محروقة!", "hl": ["نفسك"], "en": "yet you're the same one glued to the phone with burning eyes!", "scene": "hourglass", "pose": "talk"},
+  {"s": 56.02, "e": 59.46, "text": "﴿مَا لَكُمْ كَيْفَ تَحْكُمُونَ﴾ ﴿تِلْكَ إِذًا قِسْمَةٌ ضِيزَىٰ﴾", "en": "“What is wrong with you, how do you judge?” “That is an unfair division”", "scene": "dunes", "pose": "stand"},
+  {"s": 59.46, "e": 61.48, "text": "أعطِ القرآنَ حقَّه من وقتك", "hl": ["القرآنَ"], "en": "Give the Quran its share of your time", "scene": "roof", "pose": "dua"}
+ ]}
