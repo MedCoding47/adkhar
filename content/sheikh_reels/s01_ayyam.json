@@ -1,4 +1,4 @@
-{"id": "s01_ayyam", "title": "الدنيا ثلاثة أيام", "speaker": "الشيخ علاء جابر", "source_video": "https://www.youtube.com/watch?v=_LamsT4asMA", "trim": [4.0, 57.0],
+{"id": "s01_ayyam", "title": "الدنيا ثلاثة أيام", "speaker": "الشيخ علاء جابر", "source_video": "https://www.youtube.com/watch?v=_LamsT4asMA", "parts": [[4.0, 29.2], [42.42, 57.0]], "trim": [4.0, 57.0],
  "lines": [
   {"s": 4.32, "e": 6.34, "text": "قال الحسن البصري: الدنيا ثلاثة أيام", "hl": ["ثلاثة"], "en": "Al-Hasan al-Basri said: this world is three days", "scene": "dunes", "pose": "stand"},
   {"s": 7.46, "e": 12.14, "text": "يومُ أمسِ مضى… ما بيدك منه شيء، لا يعود", "hl": ["مضى"], "en": "Yesterday is gone… nothing of it is in your hands", "scene": "hourglass", "pose": "stand"},

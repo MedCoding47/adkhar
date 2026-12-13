@@ -1,4 +1,4 @@
-{"id": "s02_phone", "title": "٥ ساعات على التلفون", "speaker": "الشيخ علاء جابر", "source_video": "https://www.youtube.com/watch?v=_LamsT4asMA", "trim": [5.3, 62.6],
+{"id": "s02_phone", "title": "٥ ساعات على التلفون", "speaker": "الشيخ علاء جابر", "source_video": "https://www.youtube.com/watch?v=_LamsT4asMA", "parts": [[5.3, 42.25], [55.98, 62.6]], "trim": [5.3, 62.6],
  "lines": [
   {"s": 5.52, "e": 11.88, "text": "افتح تلفونك وشوف… قدّيش قعدت عليه اليوم؟ من خمس لثمان ساعات", "hl": ["ساعات"], "en": "Open your phone and see how long you spent on it today… five to eight hours", "scene": "hall", "pose": "talk"},
   {"s": 11.88, "e": 20.42, "text": "عارف شو يعني خمس ساعات على التلفون؟", "hl": ["خمس"], "en": "Do you know what five hours on the phone means?", "scene": "hourglass", "pose": "stand"},
